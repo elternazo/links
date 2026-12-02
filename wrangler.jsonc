@@ -1,0 +1,10 @@
+{
+  // Site estático do El Ternazo (Cloudflare Workers com arquivos estáticos)
+  "name": "links",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  }
+}
