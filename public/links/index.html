@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Belanosima:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    CONFIGURE O FUNDO AQUI
@@ -43,7 +43,7 @@
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;min-height:100vh;color:var(--branco);background:var(--cor-fundo);overflow-x:clip;
-  font:16px/1.3 Belanosima,"Trebuchet MS",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+  font:500 16px/1.35 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--cor-fundo) var(--fundo) center bottom/cover no-repeat}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
@@ -60,15 +60,16 @@ button{font:inherit;color:inherit}
 .hero{text-align:center}
 .bull{width:min(78%,360px);height:auto;margin:-6px auto 6px;display:block;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.25));animation:entra .9s cubic-bezier(.2,.8,.2,1) both, flutua 6s ease-in-out 1s infinite}
-h1{font-weight:600;font-size:42px;line-height:1;margin:4px 0 6px;letter-spacing:.5px;animation:sobe .7s .15s both}
-.bio{margin:0 0 22px;font-weight:600;animation:sobe .7s .25s both}
+h1{font-weight:800;font-size:38px;line-height:1;margin:4px 0 8px;letter-spacing:-.01em;animation:sobe .7s .15s both}
+.ola{margin:0 0 20px;font-size:15px;font-weight:600;min-height:20px;animation:sobe .7s .35s both}
+.bio{margin:0 0 6px;font-weight:700;font-size:14px;letter-spacing:.02em;animation:sobe .7s .25s both}
 @keyframes entra{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes flutua{50%{transform:translateY(-6px)}}
 @keyframes sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* botões */
 .btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;
-  padding:12px 58px;border-radius:16px;background:var(--preto);text-align:center;line-height:1.2;
+  padding:12px 58px;font-size:14px;font-weight:700;border-radius:16px;background:var(--preto);text-align:center;line-height:1.2;
   box-shadow:0 6px 0 rgba(0,0,0,.22);transition:transform .15s ease, box-shadow .15s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 rgba(0,0,0,.22)}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
@@ -79,7 +80,7 @@ h1{font-weight:600;font-size:42px;line-height:1;margin:4px 0 6px;letter-spacing:
 a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 /* clube: botão principal com brilho passando */
-.clube{background:linear-gradient(100deg,#000 0%,#1c1c1c 100%);font-size:17px;overflow:hidden}
+.clube{background:linear-gradient(100deg,#000 0%,#1c1c1c 100%);font-size:15px;font-weight:800;letter-spacing:.02em;overflow:hidden}
 .clube::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);
   transform:translateX(-100%);animation:brilho 3.6s ease-in-out 1.2s infinite}
 .clube .ico{background:var(--laranja)}
@@ -87,52 +88,43 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes brilho{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 
 /* títulos de seção */
-h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-align:center;margin:34px 0 12px}
+h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-align:center;margin:34px 0 12px}
 .sub{text-align:center;margin:-6px 0 14px;font-size:15px;opacity:.92}
 
 /* seletor de unidade */
-.cidades{display:grid;gap:10px}
-.cidade{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:8px}
-.cidade b{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;width:92px}
-.chip{min-height:46px;border:2px solid rgba(0,0,0,.85);border-radius:999px;background:rgba(255,255,255,.18);
-  color:#000;font-weight:700;font-size:15px;cursor:pointer;transition:background .2s,color .2s,transform .15s}
-.chip:hover{background:rgba(255,255,255,.35)}
-.chip:active{transform:scale(.97)}
-.chip[aria-pressed="true"]{background:#000;color:#fff}
-
+.cidades{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:18px;background:rgba(0,0,0,.85)}
+.cid{min-height:54px;border:0;border-radius:13px;background:transparent;color:#fff;cursor:pointer;
+  font-weight:800;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .25s,color .25s}
+.cid svg{width:18px;height:18px}
+.cid[aria-pressed="true"]{background:var(--laranja);color:#000}
+.lojas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.loja{min-height:50px;border:2px solid #000;border-radius:14px;background:rgba(255,255,255,.22);color:#000;
+  font-weight:700;font-size:15px;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.loja:hover{background:rgba(255,255,255,.4)}
+.loja:active{transform:scale(.97)}
+.loja[aria-pressed="true"]{background:#000;color:#fff}
+.lojas.troca{animation:troca .3s ease}
 .unidade{margin-top:14px;border-radius:20px;background:var(--preto);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .unidade .foto{position:relative;aspect-ratio:16/9;background:#222}
 .unidade .foto img{width:100%;height:100%;object-fit:cover;display:block}
 .unidade .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.85))}
 .unidade .nome{position:absolute;left:16px;right:16px;bottom:12px;z-index:1}
-.unidade .nome strong{display:block;font-size:24px;font-weight:600;line-height:1.05}
-.unidade .nome span{font-size:14px;opacity:.9}
+.unidade .nome strong{display:block;font-size:22px;font-weight:800;line-height:1.1}
+.unidade .nome span{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--laranja)}
 .acoes{display:grid;gap:10px;padding:14px}
 .acoes .linha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .acao{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;
-  background:var(--preto-2);font-size:15px;transition:background .2s,transform .15s}
+  background:var(--preto-2);font-size:14px;font-weight:700;transition:background .2s,transform .15s}
 .acao:hover{background:#222}
 .acao:active{transform:scale(.98)}
 .acao svg{width:20px;height:20px;flex:none}
-.acao.pedir{background:var(--laranja);color:#000;font-size:18px;font-weight:700;min-height:58px}
+.acao.pedir{background:var(--laranja);color:#000;font-size:16px;font-weight:800;min-height:58px}
 .acao.pedir:hover{background:#ff9a2a}
-.endereco{padding:0 16px 16px;margin:0;font-size:14px;opacity:.75;text-align:center}
+.endereco{padding:0 16px 6px;margin:0;font-size:13px;opacity:.7;text-align:center}
+.suporte{display:block;padding:8px 16px 16px;text-align:center;font-size:12px;opacity:.6;text-decoration:underline;text-underline-offset:3px}
+.suporte:hover{opacity:.9}
 .trocar{animation:troca .35s ease}
 @keyframes troca{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-/* destaques: carrossel */
-.carrossel{position:relative}
-.trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.trilho::-webkit-scrollbar{display:none}
-.burger{flex:0 0 72%;scroll-snap-align:center;border-radius:20px;background:var(--preto);overflow:hidden;
-  box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.burger img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
-.burger p{margin:0;padding:12px 14px 14px;font-size:18px;font-weight:600;text-align:center}
-.setas{display:flex;justify-content:center;gap:10px}
-.seta{width:44px;height:44px;border-radius:50%;border:0;background:#000;color:#fff;cursor:pointer;display:grid;place-items:center}
-.seta svg{width:18px;height:18px}
-.seta:disabled{opacity:.35;cursor:default}
 
 /* instagram */
 .insta{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--preto);
@@ -142,9 +134,9 @@ h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
   background:conic-gradient(from 200deg,#fb8404,#ffb347,#fb8404,#c95f00,#fb8404);padding:3px}
 .insta .av span{width:100%;height:100%;border-radius:50%;background:#000;display:grid;place-items:center}
 .insta .av img{width:72%}
-.insta .tx{flex:1;line-height:1.25}
-.insta .tx small{display:block;opacity:.7;font-size:13px}
-.insta .seguir{padding:9px 14px;border-radius:999px;background:var(--laranja);color:#000;font-weight:700;font-size:14px;flex:none}
+.insta .tx{flex:1;line-height:1.3;font-weight:700;font-size:15px}
+.insta .tx small{display:block;opacity:.7;font-size:12px;font-weight:500}
+.insta .seguir{padding:9px 14px;border-radius:999px;background:var(--laranja);color:#000;font-weight:800;font-size:13px;flex:none}
 
 .lista{display:grid;gap:12px}
 
@@ -156,8 +148,7 @@ h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
   padding:12px 18px;border-radius:12px;font-size:15px;transition:.25s ease;pointer-events:none;z-index:5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (min-width:600px){.burger{flex-basis:46%}}
-@media (max-width:370px){h1{font-size:36px}.cidade{grid-template-columns:1fr 1fr}.cidade b{grid-column:1/-1;width:auto}}
+@media (max-width:370px){h1{font-size:32px}.cid{font-size:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -174,6 +165,7 @@ h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
     <img class="bull" src="/img/touro-preto.png" alt="El Ternazo" width="685" height="495">
     <h1>EL TERNAZO®</h1>
     <p class="bio">🐂 O BURGER INCOMPARÁVEL! 🐂</p>
+    <p class="ola" id="ola"></p>
   </header>
 
   <a class="btn clube" href="https://clube.elternazo.com.br">
@@ -183,29 +175,13 @@ h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
 
   <section id="pedir" class="rev">
     <h2>Faça seu pedido</h2>
-    <p class="sub">Escolha a sua unidade</p>
-    <div class="cidades" role="group" aria-label="Unidades">
-      <div class="cidade"><b>Itajubá</b>
-        <button class="chip" data-u="centro" aria-pressed="false">Centro</button>
-        <button class="chip" data-u="bps" aria-pressed="false">BPS</button>
-      </div>
-      <div class="cidade"><b>Pouso Alegre</b>
-        <button class="chip" data-u="buritis" aria-pressed="false">Buritis</button>
-        <button class="chip" data-u="santalucia" aria-pressed="false">Santa Lúcia</button>
-      </div>
+    <p class="sub">Escolha sua cidade e a unidade</p>
+    <div class="cidades" role="group" aria-label="Cidade">
+      <button class="cid" data-c="itajuba" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>ITAJUBÁ</button>
+      <button class="cid" data-c="pousoalegre" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>POUSO ALEGRE</button>
     </div>
+    <div class="lojas" id="lojas" role="group" aria-label="Unidade"></div>
     <article class="unidade" id="unidade" aria-live="polite"></article>
-  </section>
-
-  <section class="rev" aria-label="Destaques">
-    <h2>Destaques da casa</h2>
-    <div class="carrossel">
-      <div class="trilho" id="trilho"></div>
-      <div class="setas">
-        <button class="seta" id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="seta" id="prox" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-    </div>
   </section>
 
   <section class="rev">
@@ -242,63 +218,62 @@ h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
 <script>
 {
   const UNIDADES = {
-    centro:     {nome:'Unidade Centro', cidade:'Itajubá/MG', end:'R. Frederico Leite, 122, Porto Velho - Itajubá/MG', foto:'centro.jpg', cardapio:'http://unidadecentro.elternazo.com.br', wa:'553592648686', mapa:'https://maps.app.goo.gl/eyKBkDKjcov9WunK6'},
-    bps:        {nome:'Unidade BPS', cidade:'Itajubá/MG', end:'Av. B P S, 668, Pinheirinho - Itajubá/MG', foto:'bps.jpg', cardapio:'http://unidadebps.elternazo.com.br', wa:'553592274666', mapa:'https://maps.app.goo.gl/K5zpxbbdVWe6NBku7'},
-    buritis:    {nome:'Unidade Buritis', cidade:'Pouso Alegre/MG', end:'Av. Waldemar de Azevedo Junqueira, 435, Buritis - Pouso Alegre/MG', foto:'buritis.jpg', cardapio:'http://unidadeburitis.elternazo.com.br', wa:'553598846060', mapa:'https://maps.app.goo.gl/fHfMkD4bQmV6jvaF9'},
-    santalucia: {nome:'Unidade Santa Lúcia', cidade:'Pouso Alegre/MG', end:'Avenida Vicente Simões, 465, Jardim Santa Lúcia - Pouso Alegre/MG', foto:'santa-lucia.jpg', cardapio:'http://unidadesantalucia.elternazo.com.br', wa:'553591441231', mapa:'https://maps.app.goo.gl/g67Yo7N6Gf5hxcHP9'}
+    centro:     {c:'itajuba', curto:'Centro', nome:'Unidade Centro', cidade:'Itajubá/MG', end:'R. Frederico Leite, 122, Porto Velho - Itajubá/MG', foto:'centro.jpg', cardapio:'http://unidadecentro.elternazo.com.br', wa:'553592648686', mapa:'https://maps.app.goo.gl/eyKBkDKjcov9WunK6'},
+    bps:        {c:'itajuba', curto:'BPS', nome:'Unidade BPS', cidade:'Itajubá/MG', end:'Av. B P S, 668, Pinheirinho - Itajubá/MG', foto:'bps.jpg', cardapio:'http://unidadebps.elternazo.com.br', wa:'553592274666', mapa:'https://maps.app.goo.gl/K5zpxbbdVWe6NBku7'},
+    buritis:    {c:'pousoalegre', curto:'Buritis', nome:'Unidade Buritis', cidade:'Pouso Alegre/MG', end:'Av. Waldemar de Azevedo Junqueira, 435, Buritis - Pouso Alegre/MG', foto:'buritis.jpg', cardapio:'http://unidadeburitis.elternazo.com.br', wa:'553598846060', mapa:'https://maps.app.goo.gl/fHfMkD4bQmV6jvaF9'},
+    santalucia: {c:'pousoalegre', curto:'Santa Lúcia', nome:'Unidade Santa Lúcia', cidade:'Pouso Alegre/MG', end:'Avenida Vicente Simões, 465, Jardim Santa Lúcia - Pouso Alegre/MG', foto:'santa-lucia.jpg', cardapio:'http://unidadesantalucia.elternazo.com.br', wa:'553591441231', mapa:'https://maps.app.goo.gl/g67Yo7N6Gf5hxcHP9'}
   };
-  const BURGERS = [
-    ['el-caramel-bacon.webp','EL CARAMEL BACON'],
-    ['el-bacon.webp','EL BACON'],
-    ['el-salada.webp','EL SALADA'],
-    ['el-podron.webp','EL PODRON'],
-    ['el-zoio.webp','EL ZOIO']
-  ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ICO = {
     pedir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M3 15h18"/><path d="M5 11a7 7 0 0 1 14 0"/></svg>',
-    wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.3A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.2c.2-.5.6-.6.9-.6h.5l1 2.2-.7.9c.5 1 1.4 1.9 2.5 2.5l.9-.7 2.2 1v.5c0 .4-.2.8-.6 1-.8.4-2.1.2-3.5-.6a9 9 0 0 1-3.3-3.3c-.8-1.4-.6-2.4-.3-2.9z"/></svg>',
+    xwa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.3A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.2c.2-.5.6-.6.9-.6h.5l1 2.2-.7.9c.5 1 1.4 1.9 2.5 2.5l.9-.7 2.2 1v.5c0 .4-.2.8-.6 1-.8.4-2.1.2-3.5-.6a9 9 0 0 1-3.3-3.3c-.8-1.4-.6-2.4-.3-2.9z"/></svg>',
     mapa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
   };
 
-  /* unidade escolhida (lembrada neste celular) */
+  /* cidade e unidade escolhidas (lembradas neste celular) */
   const card = document.getElementById('unidade');
-  const chips = [...document.querySelectorAll('.chip')];
+  const lojas = document.getElementById('lojas');
+  const cids = [...document.querySelectorAll('.cid')];
+  let unidadeAtual = null;
+  function mostraCidade(c, animar){
+    cids.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === c)));
+    lojas.innerHTML = Object.entries(UNIDADES).filter(([,u]) => u.c === c)
+      .map(([id,u]) => `<button class="loja" data-u="${esc(id)}" aria-pressed="false">${esc(u.curto)}</button>`).join('');
+    if(animar){ lojas.classList.remove('troca'); void lojas.offsetWidth; lojas.classList.add('troca'); }
+  }
   function escolhe(id, animar){
     const u = UNIDADES[id]; if(!u) return;
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.u === id)));
+    if(!unidadeAtual || UNIDADES[unidadeAtual].c !== u.c) mostraCidade(u.c, animar);
+    unidadeAtual = id;
+    lojas.querySelectorAll('.loja').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.u === id)));
     card.innerHTML = `
       <div class="foto"><img src="/img/${esc(u.foto)}" alt="Fachada da ${esc(u.nome)}" width="800" height="450">
-        <div class="nome"><strong>${esc(u.nome)}</strong><span>${esc(u.cidade)}</span></div></div>
+        <div class="nome"><span>${esc(u.cidade)}</span><strong>${esc(u.nome)}</strong></div></div>
       <div class="acoes">
         <a class="acao pedir" href="${esc(u.cardapio)}">${ICO.pedir}Ver cardápio e pedir</a>
-        <div class="linha">
-          <a class="acao" href="https://wa.me/${esc(u.wa)}">${ICO.wa}WhatsApp</a>
-          <a class="acao" href="${esc(u.mapa)}">${ICO.mapa}Como chegar</a>
-        </div>
+        <a class="acao" href="${esc(u.mapa)}">${ICO.mapa}Como chegar</a>
       </div>
-      <p class="endereco">${esc(u.end)}</p>`;
+      <p class="endereco">${esc(u.end)}</p>
+      <a class="suporte" href="https://wa.me/${esc(u.wa)}">Problema com um pedido? Fale com o suporte da unidade</a>`;
     if(animar){ card.classList.remove('trocar'); void card.offsetWidth; card.classList.add('trocar'); }
     try{ localStorage.setItem('elternazo-unidade', id); }catch(e){}
   }
-  chips.forEach(c => c.addEventListener('click', () => escolhe(c.dataset.u, true)));
+  cids.forEach(b => b.addEventListener('click', () => {
+    const c = b.dataset.c; if(UNIDADES[unidadeAtual]?.c === c) return;
+    const primeira = Object.keys(UNIDADES).find(k => UNIDADES[k].c === c);
+    unidadeAtual = null; escolhe(primeira, true);
+  }));
+  lojas.addEventListener('click', e => { const b = e.target.closest('.loja'); if(b) escolhe(b.dataset.u, true); });
   let salva = null; try{ salva = localStorage.getItem('elternazo-unidade'); }catch(e){}
   escolhe(UNIDADES[salva] ? salva : 'centro', false);
 
-  /* carrossel */
-  const trilho = document.getElementById('trilho');
-  trilho.innerHTML = BURGERS.map(([f, n]) =>
-    `<a class="burger" href="#pedir"><img src="/img/burgers/${esc(f)}" alt="${esc(n)}" width="640" height="640" loading="lazy"><p>${esc(n)}</p></a>`).join('');
-  const itens = [...trilho.children];
-  const atual = () => { const x = trilho.scrollLeft + trilho.clientWidth/2; let m=0,d=1e9; itens.forEach((el,i)=>{const c=el.offsetLeft+el.offsetWidth/2-trilho.offsetLeft;const dd=Math.abs(c-x);if(dd<d){d=dd;m=i}}); return m; };
-  const ant = document.getElementById('ant'), prox = document.getElementById('prox');
-  const vai = i => { const el = itens[Math.max(0, Math.min(itens.length-1, i))]; trilho.scrollTo({left: el.offsetLeft - trilho.offsetLeft - (trilho.clientWidth - el.offsetWidth)/2, behavior:'smooth'}); };
-  const setas = () => { const i = atual(); ant.disabled = i === 0; prox.disabled = i === itens.length-1; };
-  ant.addEventListener('click', () => vai(atual()-1));
-  prox.addEventListener('click', () => vai(atual()+1));
-  trilho.addEventListener('scroll', () => requestAnimationFrame(setas), {passive:true});
-  trilho.addEventListener('keydown', e => { if(e.key==='ArrowRight'){vai(atual()+1);e.preventDefault()} if(e.key==='ArrowLeft'){vai(atual()-1);e.preventDefault()} });
-  trilho.tabIndex = 0; setas();
+  /* saudação conforme a hora */
+  const h = new Date().getHours();
+  document.getElementById('ola').textContent =
+    h < 5 ? 'Fome de madrugada? A gente entende.' :
+    h < 12 ? 'Bom dia! Já pensando no burger de hoje?' :
+    h < 18 ? 'Boa tarde! Que tal garantir o burger de hoje?' :
+             'Boa noite! Hora do burger.';
 
   /* aparecer ao rolar */
   const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.12});
