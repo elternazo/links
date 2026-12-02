@@ -333,7 +333,7 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
         const st = status(id);
         return `<div class="loja${id===maisPerto?' perto-de-voce':''}">
           <div class="linha-loja">
-            <img src="/img/${esc(u.foto)}" alt="" width="62" height="62" loading="lazy">
+            <img src="/img/${esc(u.foto)}" alt="" width="62" height="62">
             <span class="dados"><b>${esc(u.nome)}</b>
               ${st ? `<span class="st ${st.aberto?'aberto':''}">${esc(st.txt)}</span>` : ''}
               ${u.nota ? `<span class="nota">${esc(u.nota)}</span>` : ''}
