@@ -122,28 +122,31 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
 .cidade>header{display:flex;align-items:center;gap:8px;margin:2px 4px 12px}
 .cidade>header svg{width:18px;height:18px;color:var(--laranja);flex:none}
 .cidade>header strong{font-size:16px;font-weight:900;letter-spacing:.06em}
+.cidade>header em{margin-left:auto;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--laranja);color:#000}
 .lojas{display:grid;gap:10px}
-.loja{border-radius:18px;background:var(--preto-2);overflow:hidden;transition:box-shadow .2s}
-.loja.perto-de-voce{box-shadow:0 0 0 2px var(--laranja)}
+.loja{border-radius:18px;background:#fff;color:#111;overflow:hidden;transition:box-shadow .2s}
+.loja.perto-de-voce{box-shadow:0 0 0 3px var(--laranja)}
 .pedido{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:12px;padding:10px 12px 10px 10px;min-height:96px;transition:background .2s,transform .15s}
-.pedido:hover{background:#1f1f1f}
+.pedido:hover{background:#f6f6f6}
 .pedido:active{transform:scale(.985)}
 .pedido img{width:76px;height:76px;border-radius:13px;object-fit:cover;display:block}
-.pedido .info{display:grid;gap:4px}
-.pedido b{font-size:17px;font-weight:900;line-height:1.1}
+.pedido .info{display:grid;gap:5px}
+.pedido b{font-size:18px;font-weight:900;line-height:1.1;color:#000}
 .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.tag{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:#2a2a2a;color:#ddd}
+.tag{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:#111;color:#fff}
 .tag.laranja{background:var(--laranja);color:#000}
-.pedido .ir{display:flex;align-items:center;gap:6px;padding:0 14px;height:44px;border-radius:12px;background:var(--laranja);color:#000;font-weight:900;font-size:14px;white-space:nowrap}
+.pedido .ir{display:flex;align-items:center;gap:6px;padding:0 14px;height:46px;border-radius:12px;background:var(--laranja);color:#000;font-weight:900;font-size:15px;white-space:nowrap;box-shadow:0 3px 0 #c45f00}
 .pedido .ir svg{width:16px;height:16px}
-.extras{display:flex;border-top:1px solid #262626}
-.extras a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;font-size:12px;font-weight:700;opacity:.75;transition:opacity .2s,background .2s}
-.extras a:hover{opacity:1;background:#1c1c1c}
-.extras a+a{border-left:1px solid #262626}
-.extras svg{width:15px;height:15px}
-.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#bbb}
+.extras{display:flex;background:#f1f1f1;border-top:1px solid #e4e4e4}
+.extras a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:12px;font-weight:800;color:#222;transition:background .2s}
+.extras a:hover{background:#e6e6e6}
+.extras a+a{border-left:1px solid #e0e0e0}
+.extras svg{width:16px;height:16px}
+.extras a.ajuda{color:#000}
+.extras a.ajuda svg{color:#1aa35a}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#666}
 .st::before{content:"";width:7px;height:7px;border-radius:50%;background:#777}
-.st.aberto{color:var(--verde)}.st.aberto::before{background:var(--verde);box-shadow:0 0 0 3px rgba(47,211,122,.2)}
+.st.aberto{color:#13994f}.st.aberto::before{background:var(--verde);box-shadow:0 0 0 3px rgba(47,211,122,.2)}
 @media (max-width:370px){.pedido{grid-template-columns:60px 1fr auto;gap:10px}.pedido img{width:60px;height:60px}.pedido .ir{padding:0 11px}.pedido .ir span{display:none}}
 
 /* clube */
@@ -177,6 +180,17 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
 .insta .tx small{display:block;opacity:.7;font-size:12px;font-weight:600}
 .insta .seguir{padding:9px 14px;border-radius:999px;background:var(--laranja);color:#000;font-weight:900;font-size:13px;flex:none}
 
+/* vagas */
+.vagas{display:grid;gap:14px;padding:18px;border-radius:22px;background:#fff;color:#000;border:3px solid #000;box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .15s}
+.vagas:hover{transform:translateY(-2px)}
+.vagas:active{transform:translateY(3px)}
+.vg-top{display:flex;align-items:center;gap:12px}
+.vg-top img{width:52px;height:52px;border-radius:14px;flex:none}
+.vg-top strong{display:block;font-size:18px;font-weight:900;line-height:1.15}
+.vg-top small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:#555}
+.vg-cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;background:#000;color:#fff;font-weight:900;font-size:16px}
+.vg-cta svg{width:18px;height:18px;color:var(--laranja)}
+
 /* lista de contatos */
 .lista{display:grid;gap:12px}
 .btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:60px;
@@ -188,6 +202,9 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
   display:grid;place-items:center;border-radius:12px;overflow:hidden}
 .btn .ico svg{width:26px;height:26px}
 .btn .ico img{width:100%;height:100%;object-fit:cover}
+.btn.destaque{background:#000;box-shadow:0 0 0 3px var(--laranja),0 6px 0 rgba(0,0,0,.22)}
+.btn.destaque .ico{background:var(--laranja)}
+.btn.destaque .ico svg{stroke:#000}
 
 /* aparecer ao rolar */
 .rev{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
@@ -248,27 +265,38 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
 
   <section class="rev">
     <h2>Siga no Instagram</h2>
-    <a class="insta" href="https://www.instagram.com/elternazo.itajuba">
-      <span class="av"><span><img src="/img/touro-branco.png" alt=""></span></span>
-      <span class="tx">@elternazo.itajuba<small>Novidades e lançamentos</small></span>
-      <span class="seguir">Seguir</span>
+    <div class="lista">
+      <a class="insta" href="https://www.instagram.com/elternazo.itajuba">
+        <span class="av"><span><img src="/img/touro-branco.png" alt=""></span></span>
+        <span class="tx">@elternazo.itajuba<small>El Ternazo Itajubá</small></span>
+        <span class="seguir">Seguir</span>
+      </a>
+      <a class="insta" href="https://www.instagram.com/elternazo.pa">
+        <span class="av"><span><img src="/img/touro-branco.png" alt=""></span></span>
+        <span class="tx">@elternazo.pa<small>El Ternazo Pouso Alegre</small></span>
+        <span class="seguir">Seguir</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="rev">
+    <h2>Trabalhe com a gente</h2>
+    <a class="vagas" href="https://smashservicos.com.br/vagas">
+      <span class="vg-top"><img src="/img/smash.png" alt=""><span><strong>Vagas abertas no El Ternazo</strong><small>Cozinha, atendimento, delivery e mais</small></span></span>
+      <span class="vg-cta">Enviar meu currículo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </section>
 
   <section class="rev">
-    <h2>Fale com a gente</h2>
+    <h2>Suporte e contato</h2>
     <div class="lista">
-      <a class="btn" href="https://wa.me/553597235871">
+      <a class="btn destaque" href="https://wa.me/553597235871">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.5" r="4"/><path d="M3 21c0-3.9 3.1-7 7-7 1.2 0 2.3.3 3.3.8"/><path d="M18 14l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z"/></svg></span>
-        Suporte do Clube El Ternazo
+        Suporte do Clube El Ternazo (WhatsApp)
       </a>
       <a class="btn" href="https://wa.me/553592215000">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h.01M12 7h.01M15 7h.01M9 11h.01M12 11h.01M15 11h.01M9 15h.01M15 15h.01" stroke-width="2.4" stroke-linecap="round"/><path d="M11 21v-4h2v4"/></svg></span>
         Diretoria: parcerias, eventos e mais
-      </a>
-      <a class="btn" href="https://smashservicos.com.br/vagas">
-        <span class="ico"><img src="/img/smash.png" alt=""></span>
-        Trabalhe conosco: envie seu currículo
       </a>
     </div>
   </section>
@@ -331,13 +359,16 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
   const avisa = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(avisa.t); avisa.t = setTimeout(() => toast.classList.remove('on'), 2200); };
   /* cidades com as unidades; tocar na unidade já abre o cardápio */
   const caixa = document.getElementById('cidades');
-  let maisPerto = null;
+  let maisPerto = null, cidadeVisitante = null;
+  try{ cidadeVisitante = localStorage.getItem('elternazo-cidade'); }catch(e){}
   function desenha(){
     let ordem = CIDADES.slice();
-    if(maisPerto) ordem.sort((a,b) => (b[0] === UNIDADES[maisPerto].c) - (a[0] === UNIDADES[maisPerto].c));
+    const topo = maisPerto ? UNIDADES[maisPerto].c : cidadeVisitante;
+    if(topo) ordem.sort((a,b) => (b[0] === topo) - (a[0] === topo));
     caixa.innerHTML = ordem.map(([c, nome]) => {
       const lojas = Object.entries(UNIDADES).filter(([,u]) => u.c === c);
-      return `<div class="cidade"><header>${PIN}<strong>${esc(nome)}</strong></header><div class="lojas">${lojas.map(([id,u]) => {
+      const sua = c === topo ? '<em>Sua cidade</em>' : '';
+      return `<div class="cidade"><header>${PIN}<strong>${esc(nome)}</strong>${sua}</header><div class="lojas">${lojas.map(([id,u]) => {
         const st = status(id);
         const tags = [st ? `<span class="st ${st.aberto?'aberto':''}">${esc(st.curto)}</span>` : '',
           u.nota ? `<span class="tag">${esc(u.nota)}</span>` : '',
@@ -350,13 +381,25 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
           </a>
           <div class="extras">
             <a href="${esc(u.mapa)}">${ICO.mapa}Como chegar</a>
-            <a href="https://wa.me/${esc(u.wa)}">${ICO.ajuda}Precisa de ajuda?</a>
+            <a class="ajuda" href="https://wa.me/${esc(u.wa)}">${ICO.ajuda}Suporte da unidade</a>
           </div></div>`;
       }).join('')}</div></div>`;
     }).join('');
   }
   desenha();
   setInterval(desenha, 60000);
+  /* lembra a cidade de quem pediu */
+  caixa.addEventListener('click', e => { const a = e.target.closest('.pedido'); if(!a) return;
+    const id = Object.keys(UNIDADES).find(k => UNIDADES[k].cardapio === a.getAttribute('href'));
+    if(id) try{ localStorage.setItem('elternazo-cidade', UNIDADES[id].c); }catch(err){} });
+  /* cidade aproximada pelo IP (sem pedir permissão), se ainda não sabemos */
+  const CENTROS = {itajuba:[-22.4256,-45.4528], pousoalegre:[-22.2302,-45.9365]};
+  if(!cidadeVisitante) fetch('/api/local', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(l => {
+    if(!l || l.lat == null || l.lon == null) return;
+    const perto = Object.keys(CENTROS).sort((a,b) => dist([l.lat,l.lon],CENTROS[a]) - dist([l.lat,l.lon],CENTROS[b]))[0];
+    if(dist([l.lat,l.lon], CENTROS[perto]) > 120) return;   /* longe das duas cidades: não mexe na ordem */
+    cidadeVisitante = perto; if(!maisPerto) desenha();
+  }).catch(() => {});
 
   /* unidade mais próxima (só se a pessoa quiser) */
   const btnPerto = document.getElementById('perto');

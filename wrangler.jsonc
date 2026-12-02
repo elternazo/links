@@ -1,9 +1,12 @@
 {
-  // Site estático do El Ternazo (Cloudflare Workers com arquivos estáticos)
+  // Site do El Ternazo (Cloudflare Workers + arquivos estáticos em public/)
   "name": "links",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page",
     "html_handling": "drop-trailing-slash"
   }
