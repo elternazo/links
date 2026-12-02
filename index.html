@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL TERNAZO®</title>
+<meta name="description" content="EL TERNAZO® — O burger incomparável. Cardápios, WhatsApp das unidades e endereços.">
+<meta name="theme-color" content="#fb8404">
+<link rel="icon" href="img/touro-preto.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Belanosima:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a mesma página do Linktree do El Ternazo, sem a marca d'água do Linktree.
+   IDEA: cartão de visitas digital da marca — laranja chapado, botões pretos.
+   PICTURE: o touro preto grande no topo; fotos das fachadas em "Onde estamos".
+   COLOUR and TYPE: laranja #fb8404, preto #050505, branco; Belanosima (a mesma do Linktree).
+   LAYOUT: coluna única de 580px, igual ao Linktree, que ocupa a tela toda no celular. */
+
+/* ============================================================
+   CONFIGURE O FUNDO AQUI
+   Troque a linha --fundo por uma destas opções:
+     url(img/fundo-laranja.jpg)   -> fundo laranja com touro (padrão)
+     url(img/fundo-preto.jpg)     -> fundo preto com touro
+     none                         -> só a cor sólida de --cor-fundo
+   Para usar outra imagem, coloque o arquivo na pasta img/ e
+   escreva url(img/NOME-DO-ARQUIVO.jpg)
+   ============================================================ */
+:root{
+  --fundo: url(img/fundo-laranja.jpg);
+  --cor-fundo: #fb8404;
+  --botao: #050505;
+  --texto-botao: #ffffff;
+  --texto: #ffffff;
+}
+
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;color:var(--texto);
+  font:16px/1.3 Belanosima,"Trebuchet MS",system-ui,sans-serif;
+  background:var(--cor-fundo);
+  overflow-x:clip;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:var(--cor-fundo) var(--fundo) center bottom/cover no-repeat}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:580px;margin:0 auto;padding:16px 16px 48px}
+
+.top{display:flex;justify-content:flex-end;height:44px}
+.share{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.35);
+  display:grid;place-items:center;cursor:pointer;color:#000;backdrop-filter:blur(6px)}
+.share:hover{background:rgba(255,255,255,.55)}
+.share svg{width:20px;height:20px}
+
+.hero{text-align:center;margin-top:-4px}
+.hero img{width:min(86%,400px);height:auto;display:block;margin:0 auto 10px;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.22))}
+h1{font-weight:600;font-size:40px;line-height:1.05;margin:6px 0 8px;letter-spacing:.5px}
+.bio{font-weight:500;margin:0 0 28px}
+
+h2{font-size:16px;font-weight:700;text-align:center;margin:30px 0 14px;text-transform:uppercase}
+
+.links{display:grid;gap:14px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;
+  padding:10px 62px;border-radius:8px;background:var(--botao);color:var(--texto-botao);
+  text-align:center;font-size:16px;line-height:1.25;
+  transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:scale(1.02);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.btn:focus-visible,.tile:focus-visible,.card:focus-visible,.share:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ico{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:48px;height:48px;
+  display:grid;place-items:center;border-radius:6px;overflow:hidden}
+.ico svg{width:30px;height:30px}
+.ico img{width:100%;height:100%;object-fit:contain}
+.ico.pad img{width:40px;height:auto}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1.05;
+  padding:14px;border-radius:8px;background:var(--botao);color:var(--texto-botao);
+  transition:transform .15s ease}
+.tile:hover{transform:scale(1.02)}
+.tile .wa{flex:1;display:grid;place-items:center}
+.tile .wa svg{width:44px;height:44px}
+.tile span{font-size:15px;line-height:1.2;text-align:left}
+
+.card{display:block;border-radius:10px;background:var(--botao);color:var(--texto-botao);
+  padding:12px 12px 16px;transition:transform .15s ease}
+.card:hover{transform:scale(1.015)}
+.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}
+.card p{margin:12px 6px 0;text-align:center;font-size:15px;line-height:1.3}
+
+.insta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  min-height:230px;padding:24px 16px;border-radius:10px;background:var(--botao);color:#fff;text-align:center;
+  transition:transform .15s ease}
+.insta:hover{transform:scale(1.015)}
+.insta img{width:120px;opacity:.95}
+.insta .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.14);font-size:14px}
+.insta .pill svg{width:16px;height:16px}
+
+.foot{text-align:center;margin-top:36px;font-size:13px;opacity:.85}
+.foot img{width:22px;height:22px;border-radius:5px;vertical-align:-6px;margin-right:6px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;
+  background:#050505;color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;
+  transition:.25s ease;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:380px){
+  h1{font-size:34px}
+  .btn{padding:10px 56px;font-size:15px}
+  .tile span{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="top">
+    <button class="share" id="share" aria-label="Copiar link da página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+    </button>
+  </div>
+
+  <header class="hero">
+    <img src="img/touro-preto.png" alt="El Ternazo" width="685" height="495">
+    <h1>EL TERNAZO®</h1>
+    <p class="bio">🐂 O BURGER INCOMPARÁVEL! 🐂</p>
+  </header>
+
+  <div class="links">
+    <a class="btn" href="https://clube.elternazo.com.br">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+      ACESSE O CLUBE EL TERNAZO!
+    </a>
+  </div>
+
+  <h2>Faça seu pedido:</h2>
+  <div class="links" id="cardapios"></div>
+
+  <h2>Suporte &amp; Reservas</h2>
+  <div class="grid" id="whats"></div>
+
+  <div class="links" style="margin-top:14px">
+    <a class="btn" href="https://smashservicos.com.br/vagas">
+      <span class="ico"><img src="img/smash.png" alt=""></span>
+      Trabalhe conosco · Envie seu CURRÍCULO por aqui!
+    </a>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeOR3aeNzx4ScXCZySE62RlB1xGkmSuOC5fjOjt5Mcd9vuMTw/viewform?usp=dialog">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18M11 12v2h2v-2"/></svg></span>
+      TRABALHE CONOSCO | Envie seu CURRÍCULO por aqui!
+    </a>
+    <a class="btn" href="https://wa.me/553592215000">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h.01M12 7h.01M15 7h.01M9 11h.01M12 11h.01M15 11h.01M9 15h.01M15 15h.01" stroke-width="2.4" stroke-linecap="round"/><path d="M11 21v-4h2v4"/></svg></span>
+      DIRETORIA EL TERNAZO - Parcerias, eventos e mais!
+    </a>
+    <a class="btn" href="https://wa.me/553597235871">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.5" r="4"/><path d="M3 21c0-3.9 3.1-7 7-7 1.2 0 2.3.3 3.3.8"/><path d="M18 14l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z"/></svg></span>
+      SUPORTE - Clube El Ternazo
+    </a>
+    <a class="insta" href="https://www.instagram.com/elternazo.itajuba">
+      <img src="img/touro-branco.png" alt="">
+      <span>Acompanhe nossas N O V I D A D E S!</span>
+      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>Seguir no Instagram</span>
+    </a>
+  </div>
+
+  <h2>Onde estamos</h2>
+  <div class="links" id="enderecos"></div>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const cardapios = [
+    ['CARDÁPIO: CENTRO | ITAJUBÁ/MG', 'http://unidadecentro.elternazo.com.br'],
+    ['CARDÁPIO: SANTA LÚCIA | POUSO ALEGRE/MG', 'http://unidadesantalucia.elternazo.com.br'],
+    ['CARDÁPIO: BURITIS | POUSO ALEGRE/MG', 'http://unidadeburitis.elternazo.com.br'],
+    ['CARDÁPIO: BPS | ITAJUBÁ/MG', 'http://unidadebps.elternazo.com.br']
+  ];
+  const whats = [
+    ['Unidade Centro', 'Itajubá/MG', '553592648686'],
+    ['Unidade Santa Lúcia', 'Pouso Alegre/MG', '553591441231'],
+    ['Unidade Buritis', 'Pouso Alegre/MG', '553598846060'],
+    ['Unidade BPS', 'Itajubá/MG', '553592274666']
+  ];
+  const enderecos = [
+    ['buritis.jpg', 'Unidade Buritis | Av. Waldemar de Azevedo Junqueira, 435, Buritis - Pouso Alegre/MG', 'https://maps.app.goo.gl/fHfMkD4bQmV6jvaF9'],
+    ['santa-lucia.jpg', 'Unidade Santa Lúcia | Avenida Vicente Simões, 465, Jardim Santa Lúcia - Pouso Alegre/MG', 'https://maps.app.goo.gl/g67Yo7N6Gf5hxcHP9'],
+    ['centro.jpg', 'Unidade Centro | R. Frederico Leite, 122, Porto Velho - Itajubá/MG', 'https://maps.app.goo.gl/eyKBkDKjcov9WunK6'],
+    ['bps.jpg', 'Unidade BPS | Av. B P S, 668, Pinheirinho - Itajubá/MG', 'https://maps.app.goo.gl/K5zpxbbdVWe6NBku7']
+  ];
+  const waIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.3A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.2c.2-.5.6-.6.9-.6h.5l1 2.2-.7.9c.5 1 1.4 1.9 2.5 2.5l.9-.7 2.2 1v.5c0 .4-.2.8-.6 1-.8.4-2.1.2-3.5-.6a9 9 0 0 1-3.3-3.3c-.8-1.4-.6-2.4-.3-2.9z"/></svg>';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  document.getElementById('cardapios').innerHTML = cardapios.map(([t, u]) =>
+    `<a class="btn" href="${esc(u)}"><span class="ico pad"><img src="img/touro-branco.png" alt=""></span>${esc(t)}</a>`).join('');
+
+  document.getElementById('whats').innerHTML = whats.map(([u, c, n]) =>
+    `<a class="tile" href="https://wa.me/${esc(n)}" aria-label="WhatsApp ${esc(u)} ${esc(c)}"><span class="wa">${waIcon}</span><span>${esc(u)}<br>${esc(c)}</span></a>`).join('');
+
+  document.getElementById('enderecos').innerHTML = enderecos.map(([img, t, u]) =>
+    `<a class="card" href="${esc(u)}"><img src="img/${esc(img)}" alt="Fachada da ${esc(t.split(' |')[0])}" width="800" height="450"><p>${esc(t)}</p></a>`).join('');
+
+  const toast = document.getElementById('toast');
+  const show = msg => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(show.t); show.t = setTimeout(() => toast.classList.remove('on'), 2200); };
+  document.getElementById('share').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href.split('#')[0]); show('Link copiado!'); }
+    catch (e) { show('Copie o link pela barra de endereço'); }
+  });
+}
+</script>
+</body>
+</html>
