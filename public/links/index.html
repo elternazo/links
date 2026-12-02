@@ -51,20 +51,23 @@ button{font:inherit;color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .wrap{max-width:540px;margin:0 auto;padding:12px 14px 40px}
 
-/* aviso do topo */
-.aviso{display:none;align-items:center;justify-content:center;gap:8px;margin:0 0 6px;padding:10px 14px;border-radius:14px;
-  background:#000;color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:1.3;animation:desce .5s ease both}
-.aviso.on{display:flex}
-.aviso i{width:8px;height:8px;border-radius:50%;background:var(--laranja);flex:none;animation:pisca 1.6s ease-in-out infinite}
-@keyframes desce{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+/* avisos do topo: passam um de cada vez */
+.avisos{display:none;position:relative;height:42px;margin:0 0 4px;border-radius:14px;background:#000;overflow:hidden}
+.avisos.on{display:block}
+.av-item{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;
+  color:#fff;font-size:12.5px;font-weight:700;text-align:center;line-height:1.2;white-space:nowrap;opacity:0;transform:translateY(100%);transition:transform .5s ease,opacity .5s ease}
+.av-item.ativo{opacity:1;transform:none}
+.av-item.saindo{opacity:0;transform:translateY(-100%)}
+.av-item i{width:8px;height:8px;border-radius:50%;background:var(--laranja);flex:none;animation:pisca 1.6s ease-in-out infinite}
+.av-item span{overflow:hidden;text-overflow:ellipsis}
+.av-item b{color:var(--laranja);font-weight:900}
+.av-item svg{width:14px;height:14px;flex:none;opacity:.7}
 @keyframes pisca{50%{opacity:.25}}
 
-/* topo compacto: touro + nome */
-.hero{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 12px;padding:10px 50px 4px 2px}
-.share{position:absolute;right:0;top:6px;width:42px;height:42px;border:0;border-radius:13px;background:rgba(255,255,255,.3);
-  display:grid;place-items:center;cursor:pointer;color:#000;backdrop-filter:blur(8px)}
-.share svg{width:19px;height:19px}
-.palco{position:relative;width:108px;border:0;background:none;padding:0;cursor:pointer;grid-row:span 2}
+/* marca: touro + nome, centralizados */
+.hero{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 0 2px}
+.marca-txt{display:grid;gap:3px}
+.palco{position:relative;width:96px;flex:none;border:0;background:none;padding:0;cursor:pointer}
 .touro{display:block;width:100%;height:auto;transform-origin:30% 100%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25));
   animation:investida 1.1s cubic-bezier(.22,.9,.25,1) both}
 .palco.bufa .touro{animation:bufada .7s ease}
@@ -83,13 +86,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes bufada{0%,100%{transform:none}20%{transform:rotate(-3deg) translateY(-2px)}40%{transform:rotate(2deg)}60%{transform:rotate(-1.5deg) translateX(-2px)}80%{transform:rotate(1deg)}}
 @keyframes poeira{0%{opacity:0;transform:scale(.4)}30%{opacity:.8}100%{opacity:0;transform:translate(-22px,-12px) scale(1.6)}}
 @keyframes fumaca{0%{opacity:0;transform:scale(.4)}25%{opacity:.9}100%{opacity:0;transform:translate(30px,-10px) scale(1.9)}}
-h1{margin:0;align-self:end;white-space:nowrap;font-weight:900;font-size:clamp(20px,6.2vw,28px);line-height:1;letter-spacing:-.01em;animation:sobe .6s .4s both}
-.bio{margin:0;align-self:start;white-space:nowrap;font-weight:800;font-size:11px;letter-spacing:.04em;animation:sobe .6s .5s both}
+h1{margin:0;white-space:nowrap;color:#000;font-weight:900;font-size:clamp(24px,7.4vw,30px);line-height:1;letter-spacing:-.015em;animation:sobe .6s .4s both}
+.bio{margin:0;white-space:nowrap;color:#000;opacity:.8;font-weight:800;font-size:11px;letter-spacing:.08em;animation:sobe .6s .5s both}
 @keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* títulos */
 .titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:22px 2px 12px}
-.titulo h2{margin:0;font-size:22px;font-weight:900;line-height:1.05;color:#000}
+.titulo h2{margin:0;white-space:nowrap;font-size:21px;font-weight:900;line-height:1.05;color:#000}
 .titulo p{margin:4px 0 0;font-size:13px;font-weight:700;color:#000;opacity:.75}
 h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;text-align:center;margin:30px 0 12px;color:#000}
 .perto{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:2px solid #000;border-radius:999px;
@@ -134,6 +137,18 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
 .extras svg{width:16px;height:16px;flex:none}
 .extras a.ajuda svg{color:var(--verde)}
 
+/* vagas (fixo, logo depois dos pedidos) */
+.vagas{margin-top:16px;border-radius:22px;background:#fff;color:#000;padding:16px}
+.vagas .topo{display:flex;align-items:center;gap:12px}
+.vagas .topo img{width:46px;height:46px;border-radius:12px;flex:none}
+.vagas .rotulo{display:block;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-escuro)}
+.vagas h3{margin:2px 0 0;font-size:19px;font-weight:900;line-height:1.1}
+.vagas .acoes{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
+.vagas .enviar{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:#000;color:#fff;font-weight:900;font-size:15px}
+.vagas .enviar svg{width:18px;height:18px;color:var(--laranja)}
+.vagas .compartilhar{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 14px;border-radius:14px;border:2px solid #000;background:#fff;color:#000;font-weight:800;font-size:13px;cursor:pointer}
+.vagas .compartilhar svg{width:17px;height:17px}
+
 /* banner rotativo */
 .banner{position:relative;margin-top:22px}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;-webkit-overflow-scrolling:touch}
@@ -163,6 +178,11 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
 .pontos button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:rgba(0,0,0,.35);cursor:pointer;transition:width .3s,background .3s}
 .pontos button[aria-current="true"]{width:26px;background:#000}
 
+/* rodapé */
+.rodape{display:flex;justify-content:center;margin-top:26px}
+.rodape button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid #000;border-radius:999px;background:transparent;color:#000;font-weight:800;font-size:13px;cursor:pointer}
+.rodape button svg{width:17px;height:17px}
+
 /* suporte e contato */
 .lista{display:grid;gap:10px}
 .btn{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 16px 10px 10px;border-radius:16px;background:#000;font-size:14px;font-weight:800;line-height:1.25;
@@ -178,14 +198,14 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
   padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;transition:.25s ease;pointer-events:none;z-index:5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:370px){.palco{width:84px}.titulo h2{font-size:21px}.capa b{font-size:21px}.pedir{font-size:17px}}
+@media (max-width:370px){.palco{width:80px}.titulo h2{font-size:21px}.capa b{font-size:21px}.pedir{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <main class="wrap">
 
-  <a class="aviso" id="aviso" role="status"><i></i><span></span></a>
+  <div class="avisos" id="avisos" role="status" aria-live="polite"></div>
 
   <header class="hero">
     <button class="palco" id="palco" aria-label="El Ternazo">
@@ -193,11 +213,10 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
       <span class="poeira" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
       <span class="fumaca" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
-    <h1>EL TERNAZO®</h1>
-    <p class="bio">O BURGER INCOMPARÁVEL!</p>
-    <button class="share" id="share" aria-label="Compartilhar esta página">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
-    </button>
+    <div class="marca-txt">
+      <h1>EL TERNAZO®</h1>
+      <p class="bio">O BURGER INCOMPARÁVEL</p>
+    </div>
   </header>
 
   <section>
@@ -208,13 +227,16 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
     <div class="cidades" id="cidades"></div>
   </section>
 
+  <section class="vagas">
+    <div class="topo"><img src="/img/smash.png" alt=""><div><span class="rotulo">Trabalhe com a gente</span><h3>Vagas abertas no El Ternazo</h3></div></div>
+    <div class="acoes">
+      <a class="enviar" href="https://smashservicos.com.br/vagas">Enviar currículo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="compartilhar" id="share-vagas" aria-label="Compartilhar o link das vagas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar</button>
+    </div>
+  </section>
+
   <section class="banner" aria-roledescription="carrossel" aria-label="Destaques">
     <div class="slides" id="slides">
-      <article class="slide s-vagas" aria-label="Vagas">
-        <div class="topo"><img src="/img/smash.png" alt=""><div><span class="rotulo">Trabalhe com a gente</span><h3>Vagas abertas no El Ternazo</h3></div></div>
-        <p style="margin:0">Quer fazer parte do time? Envie seu currículo e participe dos nossos processos seletivos.</p>
-        <a class="cta" href="https://smashservicos.com.br/vagas">Enviar meu currículo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </article>
       <article class="slide s-clube" aria-label="Clube El Ternazo">
         <div><span class="rotulo">Clube El Ternazo</span><h3>Seus pedidos viram prêmios</h3>
           <div class="passos"><span>1. Cadastre-se</span><span>2. Junte Chifres</span><span>3. Troque por prêmios</span></div></div>
@@ -242,6 +264,8 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
       <span>Diretoria El Ternazo<small>Parcerias, eventos e mais</small></span>
     </a>
   </div>
+
+  <div class="rodape"><button id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar esta página</button></div>
 
 </main>
 
@@ -374,25 +398,38 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
   setTimeout(bufa, 1400);
   setInterval(() => { if(!document.hidden) bufa(); }, 8000);
 
-  /* aviso do topo (public/aviso.json): o primeiro válido para hoje aparece */
+  /* avisos do topo (public/aviso.json): todos os válidos para hoje passam um de cada vez */
+  const caixaAv = document.getElementById('avisos');
+  const SETA_P = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
   fetch('/aviso.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(dados => {
     if(!dados) return;
     const hoje = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
-    const lista = Array.isArray(dados.avisos) ? dados.avisos : [dados];
-    const a = lista.find(x => x && x.texto && x.ativo !== false && (!x.inicio || hoje >= x.inicio) && (!x.fim || hoje <= x.fim));
-    if(!a) return;
-    const el = document.getElementById('aviso');
-    el.querySelector('span').textContent = a.texto;
-    if(a.link) el.href = a.link; else el.removeAttribute('href');
-    el.classList.add('on');
+    const lista = (Array.isArray(dados.avisos) ? dados.avisos : [dados])
+      .filter(x => x && x.texto && x.ativo !== false && (!x.inicio || hoje >= x.inicio) && (!x.fim || hoje <= x.fim));
+    if(!lista.length) return;
+    caixaAv.innerHTML = lista.map((a,i) => {
+      const tag = a.link ? 'a' : 'div';
+      const titulo = a.titulo ? `<b>${esc(a.titulo)}</b> ` : '';
+      return `<${tag} class="av-item${i===0?' ativo':''}"${a.link ? ` href="${esc(a.link)}"` : ''}><i></i><span>${titulo}${esc(a.texto)}</span>${a.link ? SETA_P : ''}</${tag}>`;
+    }).join('');
+    caixaAv.classList.add('on');
+    const itensAv = [...caixaAv.children]; let k = 0;
+    if(itensAv.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+      if(document.hidden) return;
+      const sai = itensAv[k]; k = (k + 1) % itensAv.length; const entra = itensAv[k];
+      sai.classList.remove('ativo'); sai.classList.add('saindo');
+      entra.classList.remove('saindo'); void entra.offsetWidth; entra.classList.add('ativo');
+      setTimeout(() => sai.classList.remove('saindo'), 600);
+    }, 4000);
   }).catch(() => {});
 
-  /* compartilhar */
-  document.getElementById('share').addEventListener('click', async () => {
-    const url = location.href.split('#')[0];
-    try { if (navigator.share) { await navigator.share({title:'EL TERNAZO®', url}); return; } } catch(e) { if (e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(url); avisa('Link copiado!'); } catch(e) { avisa('Copie o link pela barra de endereço'); }
-  });
+  /* compartilhar (esta página e o link das vagas) */
+  async function compartilha(url, titulo, texto){
+    try { if (navigator.share) { await navigator.share({title:titulo, text:texto, url}); return; } } catch(e) { if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(url); avisa('Link copiado! É só colar e enviar.'); } catch(e) { avisa('Copie o link: ' + url); }
+  }
+  document.getElementById('share').addEventListener('click', () => compartilha(location.origin + '/links', 'EL TERNAZO®', 'Peça no El Ternazo:'));
+  document.getElementById('share-vagas').addEventListener('click', () => compartilha('https://smashservicos.com.br/vagas', 'Vagas no El Ternazo', 'Vagas abertas no El Ternazo! Envie seu currículo:'));
 }
 </script>
 </body>

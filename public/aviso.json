@@ -1,15 +1,22 @@
 {
-  "_como_usar": "Avisos com 'inicio' e 'fim' (AAAA-MM-DD) aparecem só nesses dias. O primeiro aviso válido da lista é o que aparece. Para desligar um aviso, coloque \"ativo\": false.",
+  "_como_usar": "Os avisos válidos para hoje passam um de cada vez no topo. 'inicio' e 'fim' (AAAA-MM-DD) são opcionais: com eles o aviso só aparece nesses dias. Para desligar um aviso, use \"ativo\": false.",
   "avisos": [
     {
       "ativo": false,
-      "texto": "EXEMPLO: Dia 25/12 as unidades estarão fechadas. Feliz Natal!",
+      "titulo": "Natal:",
+      "texto": "EXEMPLO — dia 25/12 as unidades estarão fechadas",
       "inicio": "2026-12-23",
       "fim": "2026-12-25"
     },
     {
-      "texto": "Clube El Ternazo: cada pedido rende Chifres que viram prêmios",
+      "titulo": "Clube El Ternazo:",
+      "texto": "pedidos viram prêmios",
       "link": "https://clube.elternazo.com.br"
+    },
+    {
+      "titulo": "Vagas abertas:",
+      "texto": "envie seu currículo",
+      "link": "https://smashservicos.com.br/vagas"
     }
   ]
 }
