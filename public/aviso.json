@@ -1,5 +1,15 @@
 {
-  "ativo": true,
-  "texto": "Clube El Ternazo: cada pedido rende Chifres que viram prêmios",
-  "link": "https://clube.elternazo.com.br"
+  "_como_usar": "Avisos com 'inicio' e 'fim' (AAAA-MM-DD) aparecem só nesses dias. O primeiro aviso válido da lista é o que aparece. Para desligar um aviso, coloque \"ativo\": false.",
+  "avisos": [
+    {
+      "ativo": false,
+      "texto": "EXEMPLO: Dia 25/12 as unidades estarão fechadas. Feliz Natal!",
+      "inicio": "2026-12-23",
+      "fim": "2026-12-25"
+    },
+    {
+      "texto": "Clube El Ternazo: cada pedido rende Chifres que viram prêmios",
+      "link": "https://clube.elternazo.com.br"
+    }
+  ]
 }
