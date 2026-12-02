@@ -137,17 +137,19 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
 .extras a.ajuda svg{color:var(--verde)}
 @media (max-width:360px){.linha-loja{grid-template-columns:52px minmax(0,1fr) auto;gap:9px}.linha-loja>img{width:52px;height:52px}.pedir{padding:0 12px;font-size:14px}.pedir svg:first-child{display:none}}
 
-/* vagas (fixo, logo depois dos pedidos) */
-.vagas{margin-top:16px;border-radius:22px;background:#fff;color:#000;padding:16px}
-.vagas .topo{display:flex;align-items:center;gap:12px}
-.vagas .topo img{width:46px;height:46px;border-radius:12px;flex:none}
-.vagas .rotulo{display:block;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-escuro)}
-.vagas h3{margin:2px 0 0;font-size:19px;font-weight:900;line-height:1.1}
-.vagas .acoes{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
-.vagas .enviar{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:#000;color:#fff;font-weight:900;font-size:15px}
-.vagas .enviar svg{width:18px;height:18px;color:var(--laranja)}
-.vagas .compartilhar{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 14px;border-radius:14px;border:2px solid #000;background:#fff;color:#000;font-weight:800;font-size:13px;cursor:pointer}
-.vagas .compartilhar svg{width:17px;height:17px}
+/* vagas (fixo, logo depois dos pedidos) — mesmo formato dos cards das unidades */
+.vagas{margin-top:12px;border-radius:22px;background:#000;padding:10px}
+.vagas>header{display:flex;align-items:center;gap:8px;margin:4px 6px 10px}
+.vagas>header svg{width:17px;height:17px;color:var(--laranja);flex:none}
+.vagas>header strong{font-size:15px;font-weight:900;letter-spacing:.06em}
+.vagas .cartao{border-radius:16px;background:#fff;color:#000;overflow:hidden}
+.vagas .linha-loja>img{border-radius:12px}
+.vagas .dados small{font-size:12px;font-weight:700;color:#666;line-height:1.25}
+.vagas .pedir{background:#000;color:#fff;box-shadow:0 4px 0 #444}
+.vagas .pedir::after{display:none}
+.vagas .extras button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border:0;background:none;font:inherit;font-size:12px;font-weight:800;color:#222;cursor:pointer}
+.vagas .extras button:active{background:#f2f2f2}
+.vagas .extras svg{width:15px;height:15px}
 
 /* banner rotativo */
 .banner{position:relative;margin-top:22px}
@@ -229,10 +231,14 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
   </section>
 
   <section class="vagas">
-    <div class="topo"><img src="/img/smash.png" alt=""><div><span class="rotulo">Trabalhe com a gente</span><h3>Vagas abertas no El Ternazo</h3></div></div>
-    <div class="acoes">
-      <a class="enviar" href="https://smashservicos.com.br/vagas">Enviar currículo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <button class="compartilhar" id="share-vagas" aria-label="Compartilhar o link das vagas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar</button>
+    <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><strong>TRABALHE COM A GENTE</strong></header>
+    <div class="cartao">
+      <div class="linha-loja">
+        <img src="/img/smash.png" alt="" width="62" height="62">
+        <span class="dados"><b>Vagas abertas</b><small>Envie seu currículo para o El Ternazo</small></span>
+        <a class="pedir" href="https://smashservicos.com.br/vagas">ENVIAR</a>
+      </div>
+      <div class="extras"><button id="share-vagas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar vagas com alguém</button></div>
     </div>
   </section>
 
