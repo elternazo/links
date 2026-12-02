@@ -94,7 +94,7 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
 /* seletor de unidade */
 .cidades{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:18px;background:rgba(0,0,0,.85)}
 .cid{min-height:54px;border:0;border-radius:13px;background:transparent;color:#fff;cursor:pointer;
-  font-weight:800;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .25s,color .25s}
+  font-weight:800;font-size:14px;letter-spacing:.01em;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;transition:background .25s,color .25s}
 .cid svg{width:18px;height:18px}
 .cid[aria-pressed="true"]{background:var(--laranja);color:#000}
 .lojas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -148,7 +148,8 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
   padding:12px 18px;border-radius:12px;font-size:15px;transition:.25s ease;pointer-events:none;z-index:5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:370px){h1{font-size:32px}.cid{font-size:14px}}
+@media (max-width:400px){.cid svg{display:none}}
+@media (max-width:340px){h1{font-size:32px}.cid{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
