@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL TERNAZO® — O burger incomparável</title>
+<meta name="description" content="El Ternazo, o burger incomparável. Unidades em Itajubá e Pouso Alegre: peça pelo cardápio digital, conheça o Clube e trabalhe com a gente.">
+<meta name="theme-color" content="#fb8404">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="canonical" href="https://elternazo.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EL TERNAZO®">
+<meta property="og:title" content="EL TERNAZO® — O burger incomparável">
+<meta property="og:description" content="Unidades em Itajubá e Pouso Alegre. Peça pelo cardápio digital.">
+<meta property="og:url" content="https://elternazo.com.br/">
+<meta property="og:image" content="https://elternazo.com.br/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--laranja:#fb8404;--laranja-escuro:#c45f00;--preto:#0a0a0a;--verde:#14a155}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:#111;font:500 16px/1.45 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.caixa{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+svg{flex:none}
+
+/* barra do topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.94);backdrop-filter:blur(8px);color:#fff}
+.topo .caixa{display:flex;align-items:center;gap:20px;height:64px}
+.topo .logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em}
+.topo .logo img{width:42px;height:auto;filter:invert(1)}
+.topo nav{display:flex;gap:6px;margin-left:auto}
+.topo nav a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700;color:#ddd}
+.topo nav a:hover{background:#1d1d1d;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font-weight:900;font-size:16px;white-space:nowrap;transition:transform .12s,box-shadow .12s}
+.btn svg{width:19px;height:19px}
+.btn.lar{background:var(--laranja);color:#000;box-shadow:0 4px 0 var(--laranja-escuro)}
+.btn.lar:hover{transform:translateY(-1px)}
+.btn.lar:active{transform:translateY(3px);box-shadow:0 1px 0 var(--laranja-escuro)}
+.btn.pre{background:#000;color:#fff;box-shadow:0 4px 0 #444}
+.btn.vaz{border:2px solid #000;color:#000}
+.btn.pq{min-height:42px;padding:0 18px;font-size:14px;border-radius:12px}
+.topo .btn{margin-left:4px}
+
+/* abertura */
+.hero{position:relative;background:var(--laranja) url(/img/fundo-laranja.jpg) center/cover no-repeat;color:#000;overflow:hidden}
+.hero .caixa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:30px;padding-top:64px;padding-bottom:72px}
+.rotulo{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{margin:10px 0 0;font-size:clamp(34px,5.2vw,68px);line-height:.98;font-weight:900;letter-spacing:-.025em}
+.hero h1 sup{font-size:.22em;vertical-align:top;position:relative;top:.45em;margin-left:.1em;font-weight:700}
+.hero p{margin:20px 0 0;max-width:30em;font-size:clamp(16px,2.2vw,20px);font-weight:600;line-height:1.4}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .touro{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25));animation:flutua 6s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-8px)}}
+
+/* faixa */
+.faixa{background:#000;color:#fff;overflow:hidden}
+.faixa .caixa{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;padding:16px 20px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.faixa span{display:flex;align-items:center;gap:8px}
+.faixa i{width:7px;height:7px;border-radius:50%;background:var(--laranja)}
+
+/* seções */
+section.bloco{padding:76px 0}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.cab h2{margin:6px 0 0;font-size:clamp(30px,4.6vw,48px);line-height:1;font-weight:900;letter-spacing:-.02em}
+.cab .rotulo{color:var(--laranja-escuro)}
+.cab p{margin:10px 0 0;max-width:34em;color:#555;font-weight:600}
+
+/* destaques do cardápio */
+.escuro{background:var(--preto);color:#fff}
+.escuro .cab .rotulo{color:var(--laranja)}
+.escuro .cab p{color:#bbb}
+.burgers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.burger{position:relative;border-radius:20px;overflow:hidden;background:#1a1a1a;aspect-ratio:3/4}
+.burger img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.burger:hover img{transform:scale(1.06)}
+.burger span{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:900;font-size:17px;line-height:1.1}
+
+/* unidades */
+.cidades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cidade h3{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;font-weight:900;letter-spacing:.1em}
+.cidade h3 svg{width:18px;height:18px;color:var(--laranja)}
+.lojas{display:grid;gap:14px}
+.loja{display:grid;grid-template-columns:minmax(0,1fr);border-radius:20px;overflow:hidden;background:#fff;border:2px solid #111;transition:transform .2s,box-shadow .2s}
+.loja:hover{transform:translateY(-3px);box-shadow:0 10px 0 rgba(0,0,0,.08)}
+.loja img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.loja .corpo{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.loja .dados{flex:1;display:grid;gap:3px}
+.loja b{font-size:21px;font-weight:900;line-height:1.1}
+.st{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#777}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#aaa;flex:none}
+.st.aberto{color:var(--verde)}.st.aberto::before{background:#20c46b}
+.nota{justify-self:start;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:#000;color:#fff}
+.loja .mapa{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-top:1px solid #e6e6e6;font-size:13px;font-weight:800;color:#333}
+.loja .mapa:hover{background:#f4f4f4}
+.loja .mapa svg{width:16px;height:16px}
+
+/* clube */
+.clube{background:var(--laranja) url(/img/fundo-laranja.jpg) center/cover;color:#000}
+.clube .caixa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.clube h2{margin:8px 0 0;font-size:clamp(32px,5vw,56px);line-height:1;font-weight:900;letter-spacing:-.02em}
+.clube p{margin:16px 0 26px;max-width:30em;font-size:18px;font-weight:600}
+.passos{display:grid;gap:12px;counter-reset:p}
+.passo{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:#000;color:#fff;font-weight:800;font-size:18px}
+.passo::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--laranja);color:#000;font-weight:900;flex:none}
+
+/* vagas */
+.vagas .caixa{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.vagas h2{margin:6px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+.vagas p{margin:8px 0 0;color:#555;font-weight:600;max-width:32em}
+.vagas .acoes{display:flex;gap:12px;flex-wrap:wrap}
+
+/* rodapé */
+footer{background:#000;color:#fff;padding:46px 0 34px}
+footer .caixa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:30px;align-items:start}
+footer img{width:84px;filter:invert(1)}
+footer h4{margin:0 0 10px;font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--laranja);text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:700;font-size:15px}
+footer a:hover{color:var(--laranja)}
+.dir{grid-column:1/-1;border-top:1px solid #222;padding-top:20px;margin-top:8px;font-size:12.5px;color:#888;font-weight:600}
+
+@media (max-width:900px){
+  .topo nav{display:none}.topo .btn{margin-left:auto}
+  .hero .caixa{grid-template-columns:minmax(0,1fr);padding-top:36px;padding-bottom:48px;text-align:left}
+  .hero .touro{max-width:240px;order:-1;justify-self:start}
+  .burgers{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .burger:nth-child(-n+3){grid-column:span 2}.burger:nth-child(n+4){grid-column:span 3}
+  .cidades,.clube .caixa{grid-template-columns:minmax(0,1fr)}
+  section.bloco{padding:54px 0}
+  footer .caixa{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .burger span{font-size:14px;padding:36px 10px 10px}
+  .loja .corpo{flex-wrap:wrap}.loja .corpo .btn{width:100%}
+  .hero .acoes .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="caixa">
+    <a class="logo" href="/" aria-label="El Ternazo — início"><img src="/img/touro-preto.png" alt="" width="42" height="30"></a>
+    <nav aria-label="Principal">
+      <a href="#cardapio">Cardápio</a><a href="#unidades">Unidades</a><a href="#clube">Clube</a><a href="#trabalhe">Trabalhe conosco</a>
+    </nav>
+    <a class="btn lar pq" href="/links">Pedir agora</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="caixa">
+      <div>
+        <span class="rotulo">Itajubá e Pouso Alegre</span>
+        <h1>O BURGER<br>INCOMPARÁVEL<sup>®</sup></h1>
+        <p>Hambúrguer de verdade, feito na hora. Escolha sua unidade e peça pelo cardápio digital em poucos toques.</p>
+        <div class="acoes">
+          <a class="btn pre" href="/links">Peça agora</a>
+          <a class="btn vaz" href="#cardapio">Ver os destaques</a>
+        </div>
+      </div>
+      <img class="touro" src="/img/touro-preto.png" alt="Touro, símbolo do El Ternazo" width="440" height="318">
+    </div>
+  </section>
+
+  <div class="faixa"><div class="caixa">
+    <span><i></i>4 unidades</span><span><i></i>Cardápio digital</span><span><i></i>Clube de prêmios</span><span><i></i>Retirada e entrega</span>
+  </div></div>
+
+  <section class="bloco escuro" id="cardapio">
+    <div class="caixa">
+      <div class="cab">
+        <div><span class="rotulo">Cardápio</span><h2>Destaques da casa</h2><p>Alguns dos nossos queridinhos. O cardápio completo e os preços estão no cardápio digital da sua unidade.</p></div>
+        <a class="btn lar" href="/links">Ver cardápio completo</a>
+      </div>
+      <div class="burgers">
+        <div class="burger"><img src="/img/burgers/el-bacon.jpg" alt="El Bacon" loading="lazy" width="600" height="600"><span>El Bacon</span></div>
+        <div class="burger"><img src="/img/burgers/el-caramel-bacon.jpg" alt="El Caramel Bacon" loading="lazy" width="600" height="600"><span>El Caramel Bacon</span></div>
+        <div class="burger"><img src="/img/burgers/el-podron.jpg" alt="El Podrón" loading="lazy" width="600" height="600"><span>El Podrón</span></div>
+        <div class="burger"><img src="/img/burgers/el-salada.jpg" alt="El Salada" loading="lazy" width="600" height="600"><span>El Salada</span></div>
+        <div class="burger"><img src="/img/burgers/el-zoio.jpg" alt="El Zóio" loading="lazy" width="600" height="600"><span>El Zóio</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="unidades">
+    <div class="caixa">
+      <div class="cab"><div><span class="rotulo">Onde estamos</span><h2>Nossas unidades</h2><p>Toque em “Pedir” para abrir o cardápio digital da unidade escolhida.</p></div></div>
+      <div class="cidades" id="cidades"></div>
+    </div>
+  </section>
+
+  <section class="clube" id="clube">
+    <div class="caixa" style="padding-top:76px;padding-bottom:76px">
+      <div>
+        <span class="rotulo">Clube El Ternazo</span>
+        <h2>Seus pedidos viram prêmios</h2>
+        <p>Cada compra rende Chifres. Junte e troque por prêmios no Clube.</p>
+        <a class="btn pre" href="https://clube.elternazo.com.br">Entrar no Clube</a>
+      </div>
+      <div class="passos">
+        <div class="passo">Cadastre-se no Clube</div>
+        <div class="passo">Peça e junte Chifres</div>
+        <div class="passo">Troque por prêmios</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco vagas" id="trabalhe">
+    <div class="caixa">
+      <div><span class="rotulo" style="color:var(--laranja-escuro)">Trabalhe conosco</span><h2>Vagas abertas</h2><p>Quer fazer parte do time El Ternazo? Envie seu currículo.</p></div>
+      <div class="acoes"><a class="btn lar" href="https://smashservicos.com.br/vagas">Enviar currículo</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="caixa">
+    <img src="/img/touro-preto.png" alt="El Ternazo" width="84" height="61">
+    <div>
+      <h4>Instagram</h4>
+      <ul>
+        <li><a href="https://instagram.com/elternazo.itajuba">@elternazo.itajuba</a></li>
+        <li><a href="https://instagram.com/elternazo.pa">@elternazo.pa</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="https://wa.me/553597235871">Suporte do Clube (WhatsApp)</a></li>
+        <li><a href="https://wa.me/553592215000">Parcerias e eventos</a></li>
+        <li><a href="/links">Todos os links</a></li>
+      </ul>
+    </div>
+    <div class="dir">© <span id="ano"></span> El Ternazo® · Itajubá e Pouso Alegre, MG</div>
+  </div>
+</footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  const SACOLA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+  /* Horários: 0 = domingo ... 6 = sábado. Dia fechado: null. */
+  const PADRAO = ['18:00','23:30'], FDS = ['18:00','24:00'];
+  const SEMANA = [PADRAO, PADRAO, PADRAO, PADRAO, PADRAO, FDS, FDS];
+  const HORARIOS = {centro:SEMANA, bps:SEMANA, santalucia:SEMANA, buritis:SEMANA};
+  const CIDADES = [['itajuba','ITAJUBÁ'],['pousoalegre','POUSO ALEGRE']];
+  const UNIDADES = {
+    centro:     {c:'itajuba', nome:'Centro', foto:'centro.jpg', cardapio:'http://unidadecentro.elternazo.com.br', mapa:'https://maps.app.goo.gl/eyKBkDKjcov9WunK6'},
+    bps:        {c:'itajuba', nome:'BPS', nota:'Somente retirada', foto:'bps.jpg', cardapio:'http://unidadebps.elternazo.com.br', mapa:'https://maps.app.goo.gl/K5zpxbbdVWe6NBku7'},
+    santalucia: {c:'pousoalegre', nome:'Santa Lúcia', foto:'santa-lucia.jpg', cardapio:'http://unidadesantalucia.elternazo.com.br', mapa:'https://maps.google.com/?cid=9215148549514386662'},
+    buritis:    {c:'pousoalegre', nome:'Buritis', foto:'buritis.jpg', cardapio:'http://unidadeburitis.elternazo.com.br', mapa:'https://maps.app.goo.gl/fHfMkD4bQmV6jvaF9'}
+  };
+  const DIAS = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  const min = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+  const fmt = t => t === '24:00' ? '00h' : t.replace(':00','h').replace(/^(\d+):(\d+)$/,'$1h$2');
+  function agoraBR(){
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return {dia:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), m:(Number(p.hour)%24)*60+Number(p.minute)};
+  }
+  function status(id){
+    const H = HORARIOS[id], {dia, m} = agoraBR(), hoje = H[dia];
+    if(hoje && m >= min(hoje[0]) && m < min(hoje[1])) return {aberto:true, txt:`Aberto · até ${fmt(hoje[1])}`};
+    if(hoje && m < min(hoje[0])) return {aberto:false, txt:`Abre hoje às ${fmt(hoje[0])}`};
+    for(let i=1;i<=7;i++){ const d=(dia+i)%7; if(H[d]) return {aberto:false, txt:`Fechado · abre ${i===1?'amanhã':DIAS[d]} ${fmt(H[d][0])}`}; }
+    return {aberto:false, txt:'Fechado'};
+  }
+  const caixa = document.getElementById('cidades');
+  function desenha(){
+    caixa.innerHTML = CIDADES.map(([c, nome]) => `<div class="cidade"><h3>${PIN}${esc(nome)}</h3><div class="lojas">${
+      Object.entries(UNIDADES).filter(([,u]) => u.c === c).map(([id,u]) => { const st = status(id); return `<article class="loja">
+        <img src="/img/${esc(u.foto)}" alt="Unidade ${esc(u.nome)}" loading="lazy" width="800" height="450">
+        <div class="corpo"><div class="dados"><b>${esc(u.nome)}</b><span class="st ${st.aberto?'aberto':''}">${esc(st.txt)}</span>${u.nota ? `<span class="nota">${esc(u.nota)}</span>` : ''}</div>
+        <a class="btn lar pq" href="${esc(u.cardapio)}">${SACOLA}Pedir</a></div>
+        <a class="mapa" href="${esc(u.mapa)}">${PIN}Como chegar</a></article>`; }).join('')}</div></div>`).join('');
+  }
+  desenha(); setInterval(desenha, 60000);
+}
+</script>
+</body>
+</html>
