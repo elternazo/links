@@ -6,5 +6,5 @@ Página de links do El Ternazo (substitui o Linktree), publicada pela Cloudflare
 - `src/worker.js` serve os arquivos e responde `/api/local` (cidade aproximada do visitante pelo IP)
 - Página: `public/links/index.html`
 - Imagens e fundos: `public/img/`
-- `elternazo.com.br` (sem nada depois) leva direto para `/links` (arquivo `public/_redirects`).
+- `elternazo.com.br` (sem nada depois) é o site principal: `public/index.html`.
 - Para trocar o fundo: altere a linha `--fundo` no início do CSS de `public/links/index.html`.
