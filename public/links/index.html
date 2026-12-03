@@ -231,6 +231,52 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
 .sh-links svg{width:17px;height:17px;flex:none}
 .sh-links a.ajuda svg{color:var(--verde)}
 .sh-fechar{height:44px;border:0;background:none;font:inherit;font-size:13.5px;font-weight:800;color:#777;cursor:pointer}
+
+/* computador: duas colunas, marca maior, detalhes no centro da tela */
+@media (min-width:980px){
+  .wrap{max-width:1140px;padding:36px 32px 56px;display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:44px;row-gap:18px;align-items:start;
+    grid-template-rows:auto auto auto auto 1fr auto;
+    grid-template-areas:"avisos avisos" "hero pedido" "vagas pedido" "banner pedido" "suporte pedido" "rodape rodape"}
+  .avisos{grid-area:avisos;height:46px;margin:0}
+  .av-item{font-size:14px}
+  .hero{grid-area:hero;flex-direction:column;gap:18px;padding:30px 0 10px;text-align:center}
+  .palco{width:210px}
+  .marca-txt{justify-items:center;gap:6px}
+  h1{font-size:42px}
+  .bio{font-size:13px}
+  .pedido{grid-area:pedido}
+  .pedido .titulo{margin-top:0}
+  .titulo h2{font-size:28px}
+  .titulo p{font-size:14px}
+  .perto{min-height:40px;font-size:13px}
+  .cidades{gap:16px}
+  .cidade{padding:14px}
+  .linha-loja{padding:12px}
+  .linha-loja>img{width:76px;height:76px}
+  .linha-loja{grid-template-columns:76px minmax(0,1fr) auto}
+  .dados b{font-size:19px}
+  .st{font-size:12.5px}
+  .pedir{height:54px;padding:0 22px;font-size:16px}
+  .extras a{height:42px;font-size:13px}
+  .vagas{grid-area:vagas;margin-top:0}
+  .banner{grid-area:banner;margin-top:0}
+  .slide{min-height:250px}
+  .suporte{grid-area:suporte}
+  .suporte .peq{margin-top:8px;text-align:left}
+  .rodape{grid-area:rodape;margin-top:12px}
+  .loja .linha-loja:hover{background:#faf6f1}
+  .pedir:hover{transform:translateY(-1px)}
+  .extras a:hover{background:#f4f4f4}
+  .btn:hover{transform:translateY(-2px)}
+}
+/* detalhes da unidade: no computador vira janela no centro */
+@media (min-width:720px){
+  .sheet{align-items:center}
+  .sheet-card{max-width:520px;max-height:90dvh;border-radius:24px;transform:translateY(24px) scale(.97);opacity:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
+  .sheet.aberto .sheet-card{transform:none;opacity:1}
+  .sheet-foto::before{display:none}
+  .sheet-corpo{padding-bottom:20px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.traco path{fill-opacity:1;stroke-width:0}.reflexo{display:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -256,7 +302,7 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
     </div>
   </header>
 
-  <section>
+  <section class="pedido">
     <div class="titulo">
       <h2>Faça seu pedido</h2>
       <div class="linha"><p>Escolha sua unidade</p>
@@ -295,6 +341,7 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
     <div class="pontos" id="pontos"></div>
   </section>
 
+  <div class="suporte">
   <h2 class="peq">Suporte e contato</h2>
   <div class="lista">
     <a class="btn destaque" href="https://wa.me/553597235871">
@@ -305,6 +352,8 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h.01M12 7h.01M15 7h.01M9 11h.01M12 11h.01M15 11h.01M9 15h.01M15 15h.01" stroke-width="2.4" stroke-linecap="round"/><path d="M11 21v-4h2v4"/></svg></span>
       <span>Diretoria El Ternazo<small>Parcerias, eventos e mais</small></span>
     </a>
+  </div>
+
   </div>
 
   <div class="rodape"><button id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar esta página</button></div>
