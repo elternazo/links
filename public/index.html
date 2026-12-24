@@ -112,17 +112,21 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
 @media(max-width:350px){.linha-loja{grid-template-columns:50px minmax(0,1fr) auto;gap:9px}.linha-loja img{width:50px;height:50px}.loja .linha-loja .b{padding:0 13px;font-size:16px}.st{font-size:12.5px}.extras a{font-size:13px}}
 @media(hover:hover){.loja .linha-loja .b:hover{background:#ffa033}.extras a:hover{background:#e6e6e6}}
 .nota.aqui{width:max-content;margin-top:4px;padding:2px 9px;border-radius:99px;background:#000;color:#fff}
+.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.atalhos .vaga{margin:0;border-radius:24px;padding:10px 14px 10px 17px;min-height:68px;font-size:20px}
+.vaga.clb{background:#000;color:#fff}.vaga.clb svg{color:var(--l)}
 .vaga{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;margin-top:12px;padding:6px 20px;border-radius:99px;box-shadow:inset 0 0 0 2.5px #000;font-weight:900;font-size:min(4.4vw,19px);letter-spacing:-.03em;line-height:1.15;transition:transform .35s var(--mola),background .25s,color .25s}
 .vaga small{display:block;font-size:13px;font-weight:700;letter-spacing:0}
 .vaga svg{width:24px;height:24px;flex:none}
 .vaga:active{transform:scale(.98);background:#000;color:var(--l)}
+@media(max-width:350px){.atalhos .vaga{padding:8px 9px 8px 13px;gap:6px}.atalhos .vaga svg{width:19px;height:19px}}
 @media(hover:hover){.vaga:hover{background:#000;color:var(--l)}}
 @media(min-width:900px){
  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:start;padding:40px var(--lado) 56px}
  .marca-h{display:block;position:sticky;top:max(40px,calc(50vh - 280px))}.logo .touro{width:min(38vw,540px)}
  .marca-h h1{font-size:min(7.2vw,94px);margin-top:26px}.lema{font-size:22px;margin-top:14px}
  .pedido h2{font-size:36px}.especial{padding:14px 20px;margin-top:16px}.esp-dia b{font-size:21px}
- .loja{padding:14px}.linha-loja{grid-template-columns:76px minmax(0,1fr) auto}.linha-loja img{width:76px;height:76px}.abre-loja b{font-size:23px}.loja .linha-loja .b{padding:0 28px}.vaga{margin-top:18px;min-height:66px;font-size:20px}
+ .loja{padding:14px}.linha-loja{grid-template-columns:76px minmax(0,1fr) auto}.linha-loja img{width:76px;height:76px}.abre-loja b{font-size:23px}.loja .linha-loja .b{padding:0 28px}.atalhos{margin-top:18px}.atalhos .vaga{font-size:22px;padding:12px 20px}
 }
 
 /* faixa que corre (aviso.json) */
@@ -227,7 +231,8 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
     <div class="cab"><h2>Peça agora</h2><button class="perto-btn" id="perto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L3.5 10.8l7 2.7 2.7 7z"/></svg><span>Perto de mim</span></button></div>
     <div class="especial" id="especial" hidden></div>
     <div id="cidades"></div>
-    <a class="vaga" href="https://smashservicos.com.br/vagas"><span>Trabalhe com a gente<small>Envie seu currículo agora</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="atalhos"><a class="vaga clb" href="https://clube.elternazo.com.br"><span>Clube<small>Ganhe prêmios</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="vaga" href="https://smashservicos.com.br/vagas"><span>Vagas<small>Envie currículo</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </div>
 <div class="faixa" id="avisos" hidden></div>
