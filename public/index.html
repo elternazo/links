@@ -112,21 +112,22 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
 @media(max-width:350px){.linha-loja{grid-template-columns:50px minmax(0,1fr) auto;gap:9px}.linha-loja img{width:50px;height:50px}.loja .linha-loja .b{padding:0 13px;font-size:16px}.st{font-size:12.5px}.extras a{font-size:13px}}
 @media(hover:hover){.loja .linha-loja .b:hover{background:#ffa033}.extras a:hover{background:#e6e6e6}}
 .nota.aqui{width:max-content;margin-top:4px;padding:2px 9px;border-radius:99px;background:#000;color:#fff}
-.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.atalhos .vaga{margin:0;border-radius:24px;padding:10px 14px 10px 17px;min-height:68px;font-size:20px}
-.vaga.clb{background:#000;color:#fff}.vaga.clb svg{color:var(--l)}
-.vaga{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;margin-top:12px;padding:6px 20px;border-radius:99px;box-shadow:inset 0 0 0 2.5px #000;font-weight:900;font-size:min(4.4vw,19px);letter-spacing:-.03em;line-height:1.15;transition:transform .35s var(--mola),background .25s,color .25s}
-.vaga small{display:block;font-size:13px;font-weight:700;letter-spacing:0}
-.vaga svg{width:24px;height:24px;flex:none}
-.vaga:active{transform:scale(.98);background:#000;color:var(--l)}
-@media(max-width:350px){.atalhos .vaga{padding:8px 9px 8px 13px;gap:6px}.atalhos .vaga svg{width:19px;height:19px}}
-@media(hover:hover){.vaga:hover{background:#000;color:var(--l)}}
+.atalhos{display:grid;gap:10px;margin-top:22px}
+.vaga{display:grid;grid-template-columns:54px minmax(0,1fr) 22px;align-items:center;gap:13px;padding:13px 16px 13px 13px;border-radius:26px;background:#fff;border:3px solid #000;font-weight:900;font-size:19px;letter-spacing:-.04em;line-height:1.15;transition:transform .45s var(--mola)}
+.vaga i{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:var(--l);color:#000}
+.vaga i svg{width:27px;height:27px}.vaga i .touro{width:38px;height:auto}
+.vaga small{display:block;margin-top:4px;font-size:14px;font-weight:600;letter-spacing:0;line-height:1.35;color:#555}
+.vaga>svg{width:22px;height:22px;transition:transform .35s var(--mola)}
+.vaga.clb{background:#000;color:#fff}.vaga.clb small{color:#ccc}.vaga.clb>svg{color:var(--l)}
+.vaga:active{transform:scale(.975)}
+@media(max-width:350px){.vaga{grid-template-columns:46px minmax(0,1fr) 18px;gap:10px;font-size:17px}.vaga i{width:46px;height:46px}.vaga i .touro{width:32px}.vaga>svg{width:18px}}
+@media(hover:hover){.vaga:hover>svg{transform:translateX(5px)}}
 @media(min-width:900px){
  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:start;padding:40px var(--lado) 56px}
  .marca-h{display:block;position:sticky;top:max(40px,calc(50vh - 280px))}.logo .touro{width:min(38vw,540px)}
  .marca-h h1{font-size:min(7.2vw,94px);margin-top:26px}.lema{font-size:22px;margin-top:14px}
  .pedido h2{font-size:36px}.especial{padding:14px 20px;margin-top:16px}.esp-dia b{font-size:21px}
- .loja{padding:14px}.linha-loja{grid-template-columns:76px minmax(0,1fr) auto}.linha-loja img{width:76px;height:76px}.abre-loja b{font-size:23px}.loja .linha-loja .b{padding:0 28px}.atalhos{margin-top:18px}.atalhos .vaga{font-size:22px;padding:12px 20px}
+ .loja{padding:14px}.linha-loja{grid-template-columns:76px minmax(0,1fr) auto}.linha-loja img{width:76px;height:76px}.abre-loja b{font-size:23px}.loja .linha-loja .b{padding:0 28px}.vaga{font-size:22px;padding:15px 20px 15px 15px}.vaga small{font-size:15px}
 }
 
 /* faixa que corre (aviso.json) */
@@ -155,10 +156,10 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
 .vai li{padding:9px 15px;border-radius:99px;background:#f3f3f3;font-size:16px;font-weight:700}
 .pao{color:var(--cinza)}
 
-/* clube: o touro se desenha conforme a rolagem */
+/* clube: o touro se desenha e se preenche conforme a rolagem */
 .clube{position:relative;background:var(--p);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-.clube .touro{position:absolute;color:var(--l);width:112vw;right:-20vw;top:26px;fill:none;stroke:currentColor;stroke-width:5;stroke-linejoin:round}
-.clube .touro use{stroke-dasharray:1;stroke-dashoffset:var(--d,0)}
+.clube .touro{position:absolute;color:var(--l);width:112vw;right:-20vw;top:26px;fill:currentColor;stroke:currentColor;stroke-width:5;stroke-linejoin:round}
+.clube .touro use{stroke-dasharray:1;stroke-dashoffset:var(--d,0);fill-opacity:calc(1 - var(--d,0)*4)}
 .clube .txt{position:relative;margin-top:80vw}
 .clube p{max-width:32ch;font-size:18px;margin:18px 0 28px;color:#ddd}
 @media(min-width:900px){.clube .touro{right:-60px;top:50%;translate:0 -50%;width:min(56vw,740px)}.clube{justify-content:center;min-height:560px}.clube .txt{margin:0}.clube h2{max-width:8ch}}
@@ -222,7 +223,7 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
 <script>try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('elternazo-entrada')&&!location.hash){document.documentElement.classList.add('entra');sessionStorage.setItem('elternazo-entrada','1')}}catch(e){}</script>
 <div class="entrada" id="entrada" aria-hidden="true"><i></i><svg class="touro " viewBox="0 0 1370 990" aria-hidden=true><use href="#t0" class="p0"/><use href="#t1" class="p1"/><use href="#t2" class="p2"/><use href="#t3" class="p3"/><use href="#t4" class="p4"/></svg></div>
 <div class="barra" id="barra"><a class="marca" href="#pedido" aria-label="El Ternazo, voltar ao pedido"><svg class="touro " viewBox="0 0 1370 990" aria-hidden=true><use href="#t0" class="p0"/><use href="#t1" class="p1"/><use href="#t2" class="p2"/><use href="#t3" class="p3"/><use href="#t4" class="p4"/></svg>El Ternazo</a>
-  <nav aria-label="Principal"><a href="#casa">Burgers</a><a href="#clube">Clube</a><a href="#vagas">Vagas</a><a href="#contato">Contato</a></nav><a class="b lar" href="#pedido">Pedir</a></div>
+  <nav aria-label="Principal"><a href="#vagas">Vagas</a><a href="#clube">Clube</a><a href="#casa">Burgers</a><a href="#contato">Contato</a></nav><a class="b lar" href="#pedido">Pedir</a></div>
 <main>
 <div class="hero" id="hero">
   <div class="marca-h"><button class="logo" id="palco" aria-label="El Ternazo"><svg class="touro " viewBox="0 0 1370 990" aria-hidden=true><use href="#t0" class="p0"/><use href="#t1" class="p1"/><use href="#t2" class="p2"/><use href="#t3" class="p3"/><use href="#t4" class="p4"/></svg></button><canvas id="po" aria-hidden="true"></canvas>
@@ -231,16 +232,18 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
     <div class="cab"><h2>Peça agora</h2><button class="perto-btn" id="perto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L3.5 10.8l7 2.7 2.7 7z"/></svg><span>Perto de mim</span></button></div>
     <div class="especial" id="especial" hidden></div>
     <div id="cidades"></div>
-    <div class="atalhos"><a class="vaga clb" href="https://clube.elternazo.com.br"><span>Clube<small>Ganhe prêmios</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="vaga" href="https://smashservicos.com.br/vagas"><span>Vagas<small>Envie currículo</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="atalhos">
+      <a class="vaga" href="https://smashservicos.com.br/vagas"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 13h18"/></svg></i><span>Trabalhe com a gente<small>Faça parte do time El Ternazo. Envie seu currículo.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="vaga clb" href="https://clube.elternazo.com.br"><i><svg class="touro " viewBox="0 0 1370 990" aria-hidden=true><use href="#t0" class="p0"/><use href="#t1" class="p1"/><use href="#t2" class="p2"/><use href="#t3" class="p3"/><use href="#t4" class="p4"/></svg></i><span>Clube El Ternazo<small>Cada pedido rende Chifres. Junte e troque por prêmios.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 </div>
 <div class="faixa" id="avisos" hidden></div>
-<section class="casa" id="casa"><header><h2>Os queridos da casa</h2><a class="b" href="#pedido">Ver cardápio e pedir<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></header>
-  <div class="trilho" tabindex="0" aria-label="Burgers em destaque"><button class="bg" data-b="el-bacon" aria-label="El Bacon: ver o que vai no burger"><span class="f"><img src="img/burgers/el-bacon.jpg" alt="" loading="lazy" width="600" height="600"><i aria-hidden="true"></i></span><b>El Bacon</b></button><button class="bg" data-b="el-caramel-bacon" aria-label="El Caramel Bacon: ver o que vai no burger"><span class="f"><img src="img/burgers/el-caramel-bacon.jpg" alt="" loading="lazy" width="600" height="600"><i aria-hidden="true"></i></span><b>El Caramel Bacon</b></button><button class="bg" data-b="el-podron" aria-label="El Podrón: ver o que vai no burger"><span class="f"><img src="img/burgers/el-podron.jpg" alt="" loading="lazy" width="600" height="600"><i aria-hidden="true"></i></span><b>El Podrón</b></button><button class="bg" data-b="el-salada" aria-label="El Salada: ver o que vai no burger"><span class="f"><img src="img/burgers/el-salada.jpg" alt="" loading="lazy" width="600" height="600"><i aria-hidden="true"></i></span><b>El Salada</b></button><button class="bg" data-b="el-zoio" aria-label="El Zóio: ver o que vai no burger"><span class="f"><img src="img/burgers/el-zoio.jpg" alt="" loading="lazy" width="600" height="600"><i aria-hidden="true"></i></span><b>El Zóio</b></button></div></section>
-<section class="clube" id="clube"><svg class="touro " viewBox="0 0 1370 990" aria-hidden=true><use href="#t0" class="p0"/><use href="#t1" class="p1"/><use href="#t2" class="p2"/><use href="#t3" class="p3"/><use href="#t4" class="p4"/></svg><div class="txt"><h2>Seus pedidos viram prêmios</h2><p>Cada compra rende Chifres. Junte e troque por prêmios no Clube El Ternazo.</p><a class="b lar" href="https://clube.elternazo.com.br">Entrar no Clube<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
 <section class="time" id="vagas"><div><h2>Venha para o time</h2><p>Estamos com vagas abertas. Envie seu currículo.</p><div class="acoes"><a class="b" href="https://smashservicos.com.br/vagas">Enviar currículo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="b fio" id="share-vagas">Indicar alguém</button></div></div>
   <div class="insta" aria-label="Instagram"><a href="https://www.instagram.com/elternazo.itajuba">@elternazo.itajuba<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="https://www.instagram.com/elternazo.pa">@elternazo.pa<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+<section class="clube" id="clube"><svg class="touro " viewBox="0 0 1370 990" aria-hidden=true><use href="#t0" class="p0"/><use href="#t1" class="p1"/><use href="#t2" class="p2"/><use href="#t3" class="p3"/><use href="#t4" class="p4"/></svg><div class="txt"><h2>Seus pedidos viram prêmios</h2><p>Cada compra rende Chifres. Junte e troque por prêmios no Clube El Ternazo.</p><a class="b lar" href="https://clube.elternazo.com.br">Entrar no Clube<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+<section class="casa" id="casa"><header><h2>Os queridos da casa</h2><a class="b" href="#pedido">Ver cardápio e pedir<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></header>
+  <div class="trilho" tabindex="0" aria-label="Burgers em destaque"><button class="bg" data-b="el-bacon" aria-label="El Bacon: ver o que vai no burger"><span class="f"><img src="img/burgers/el-bacon.jpg" alt="" loading="lazy" width="600" height="600"><i aria-hidden="true"></i></span><b>El Bacon</b></button><button class="bg" data-b="el-caramel-bacon" aria-label="El Caramel Bacon: ver o que vai no burger"><span class="f"><img src="img/burgers/el-caramel-bacon.jpg" alt="" loading="lazy" width="600" height="600"><i aria-hidden="true"></i></span><b>El Caramel Bacon</b></button><button class="bg" data-b="el-podron" aria-label="El Podrón: ver o que vai no burger"><span class="f"><img src="img/burgers/el-podron.jpg" alt="" loading="lazy" width="600" height="600"><i aria-hidden="true"></i></span><b>El Podrón</b></button><button class="bg" data-b="el-salada" aria-label="El Salada: ver o que vai no burger"><span class="f"><img src="img/burgers/el-salada.jpg" alt="" loading="lazy" width="600" height="600"><i aria-hidden="true"></i></span><b>El Salada</b></button><button class="bg" data-b="el-zoio" aria-label="El Zóio: ver o que vai no burger"><span class="f"><img src="img/burgers/el-zoio.jpg" alt="" loading="lazy" width="600" height="600"><i aria-hidden="true"></i></span><b>El Zóio</b></button></div></section>
 </main>
 <footer class="pe" id="contato"><ul><li><a href="#pedido">Unidades e horários</a></li><li><a href="https://wa.me/553597235871">Suporte do Clube</a></li><li><a href="https://wa.me/553592215000">Parcerias e eventos</a></li><li><button id="share">Compartilhar esta página</button></li></ul>
   <div class="nome" aria-hidden="true">EL TERNAZO</div><small>© <span id="d-ano"></span> El Ternazo® · Itajubá e Pouso Alegre, MG</small></footer>
@@ -534,7 +537,7 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
   const barra = document.getElementById('barra'), clube = document.getElementById('clube'); let marcado = false;
   const rola = () => { marcado = false; clearTimeout(foca.t); foca.t = setTimeout(foca, 140);
     barra.classList.toggle('on', palco.getBoundingClientRect().bottom < 0);
-    if(!quieto){ const c = clube.getBoundingClientRect(); clube.style.setProperty('--d', (1 - Math.min(1, Math.max(0, (innerHeight * .85 - c.top) / (innerHeight * .8)))).toFixed(3)); } };
+    if(!quieto){ const c = clube.getBoundingClientRect(); clube.style.setProperty('--d', (1 - Math.min(1, Math.max(0, (innerHeight * .9 - c.top) / (innerHeight * .6)))).toFixed(3)); } };
   addEventListener('scroll', () => { if(!marcado){ marcado = true; requestAnimationFrame(rola); } }, {passive:true}); addEventListener('resize', rola); rola();
 
   /* faixa (aviso.json): todos os avisos válidos para hoje correm juntos */
