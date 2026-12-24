@@ -8,3 +8,5 @@ Página de links do El Ternazo (substitui o Linktree), publicada pela Cloudflare
 - Imagens e fundos: `public/img/`
 - `elternazo.com.br` (sem nada depois) é o site principal: `public/index.html` (inclui os pedidos no topo e “Conheça o El Ternazo” abaixo).
 - Para trocar o fundo: altere a linha `--fundo` no início do CSS de `public/index.html`.
+- Horários: a lista `HORARIOS` (iguais ao Google) é o padrão; o site lê os dias de funcionamento no cardápio da Saipos e mostra fechado o dia que a loja tirou de lá. Sem resposta da Saipos, vale o padrão.
+- Feriados: a lista `ESPECIAIS` em `public/index.html` fecha ou muda o horário por data e mostra o aviso acima das unidades. O aviso some sozinho depois da última data.

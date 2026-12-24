@@ -30,7 +30,8 @@
      none                          -> só a cor sólida de --cor-fundo
    ------------------------------------------------------------
    AVISO DO TOPO: edite o arquivo public/aviso.json
-   HORÁRIOS: edite a lista HORARIOS no script desta página
+   HORÁRIOS: edite a lista HORARIOS no script desta página (o dia fechado vem sozinho do cardápio da Saipos)
+   FERIADOS: edite a lista ESPECIAIS no script desta página
    ============================================================ */
 :root{
   --fundo: url(/img/fundo-laranja.jpg);
@@ -98,6 +99,18 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
 .perto svg{width:16px;height:16px}
 .perto[disabled]{opacity:.6}
 
+/* aviso de feriado: um quadradinho por dia, some sozinho depois da data */
+.especial{margin:0 0 12px;padding:12px;border-radius:22px;background:#fff;color:#000}
+.especial[hidden]{display:none}
+.especial h3{margin:0 4px 10px;font-size:15px;font-weight:900;line-height:1.2}
+.esp-dias{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.esp-dia{display:grid;gap:3px;padding:10px 12px;border-radius:14px;background:#ececec}
+.esp-dia small{font-size:12px;font-weight:800;color:#555}
+.esp-dia b{font-size:19px;font-weight:900;line-height:1.1}
+.esp-dia span{font-size:12.5px;font-weight:800;color:#444}
+.esp-dia.abre{background:var(--laranja)}
+.esp-dia.abre small,.esp-dia.abre span{color:#000}
+
 /* cidades e unidades */
 .cidades{display:grid;gap:12px}
 .cidade{border-radius:22px;background:#000;padding:10px}
@@ -112,8 +125,8 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
 .linha-loja>img{width:62px;height:62px;border-radius:12px;object-fit:cover;display:block}
 .dados{display:grid;gap:4px;min-width:0}
 .dados b{font-size:17px;font-weight:900;line-height:1.1;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#777;white-space:nowrap}
-.st::before{content:"";width:7px;height:7px;border-radius:50%;background:#aaa;flex:none}
+.st{display:flex;align-items:baseline;gap:5px;font-size:11.5px;font-weight:800;line-height:1.3;color:#666;white-space:pre}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:#aaa;flex:none;position:relative;top:-1px}
 .st.aberto{color:var(--verde)}.st.aberto::before{background:#20c46b}
 .nota{justify-self:start;font-size:10px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:#000;color:#fff}
 .nota.perto{background:var(--laranja);color:#000}
@@ -382,6 +395,7 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
       <div class="linha"><p>Escolha sua unidade</p>
       <button class="perto" id="perto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg><span>Mais perto de mim</span></button></div>
     </div>
+    <div class="especial" id="especial" hidden></div>
     <div class="cidades" id="cidades"></div>
   </section>
 
@@ -515,6 +529,12 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
     santalucia: [PADRAO, PADRAO, PADRAO, PADRAO, PADRAO, FDS, FDS],
     buritis:    [PADRAO, PADRAO, PADRAO, PADRAO, PADRAO, FDS, FDS]
   };
+  /* ================= FERIADOS E DIAS ESPECIAIS =================
+     Valem para todas as unidades e mostram o aviso acima delas, de 'inicio' até o último dia da lista.
+     Em 'dias': data 'AAAA-MM-DD' com null (fechado) ou ['18:00','24:00'] (aberto nesse horário). */
+  const ESPECIAIS = [
+    {titulo:'Horário de Natal', inicio:'2026-12-24', dias:{'2026-12-24':null, '2026-12-25':FDS}}
+  ];
   const CIDADES = [['itajuba','ITAJUBÁ'],['pousoalegre','POUSO ALEGRE']];
   const UNIDADES = {
     centro:     {c:'itajuba', nome:'Centro', cidade:'Itajubá/MG', foto:'centro.jpg', cardapio:'http://unidadecentro.elternazo.com.br', wa:'553592648686', mapa:'https://maps.app.goo.gl/eyKBkDKjcov9WunK6', geo:[-22.42699,-45.45258]},
@@ -539,17 +559,63 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
   const min = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
   const fmt = t => t === '24:00' ? '00h' : t.replace(':00','h').replace(/^(\d+):(\d+)$/,'$1h$2');
   function agoraBR(){
-    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false})
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false})
       .formatToParts(new Date()).map(x => [x.type, x.value]));
-    return {dia:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), m:(Number(p.hour)%24)*60+Number(p.minute)};
+    return {dia:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), m:(Number(p.hour)%24)*60+Number(p.minute), data:`${p.year}-${p.month}-${p.day}`};
+  }
+  const somaDias = (data, n) => { const d = new Date(data + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+
+  /* dias de funcionamento do cardápio (Saipos): o dia que a loja tira de lá aparece fechado aqui.
+     Se a Saipos não responder, valem só HORARIOS e ESPECIAIS. */
+  let saipos = {};
+  try{ const g = JSON.parse(localStorage.getItem('elternazo-saipos')); if(g && g.data === agoraBR().data) saipos = g.lojas || {}; }catch(e){}
+  function leSaipos(lista){
+    const dias = {};
+    for(const x of Array.isArray(lista) ? lista : []){
+      const d = Number(x.day_week) - 1, i = String(x.start_time || '').slice(0,5), f = String(x.end_time || '').slice(0,5) === '23:59' ? '24:00' : String(x.end_time || '').slice(0,5);
+      if(!(d >= 0 && d <= 6) || !/^\d\d:\d\d$/.test(i) || !/^\d\d:\d\d$/.test(f)) continue;
+      dias[d] = dias[d] ? [i < dias[d][0] ? i : dias[d][0], f > dias[d][1] ? f : dias[d][1]] : [i, f];
+    }
+    return Object.keys(dias).length ? dias : null;
+  }
+  async function buscaSaipos(){
+    await Promise.all(Object.entries(UNIDADES).map(async ([id,u]) => {
+      try{
+        const filtro = JSON.stringify({domain_name:new URL(u.cardapio).hostname, is_table_module:false});
+        const r = await fetch('https://delivery-api.saipos.com/v1/stores?filter=' + encodeURIComponent(filtro)); if(!r.ok) return;
+        const j = await r.json(), dias = leSaipos((Array.isArray(j) ? j[0] : j).schedules_service);
+        if(dias) saipos[id] = dias;
+      }catch(e){}
+    }));
+    try{ localStorage.setItem('elternazo-saipos', JSON.stringify({data:agoraBR().data, lojas:saipos})); }catch(e){}
+    desenha();
+  }
+  /* horário da unidade daqui a n dias (0 = hoje); null = fechado. Diferença de até 30 min entre Saipos e Google fica com o do Google. */
+  function horarioDia(id, n){
+    const {dia, data} = agoraBR(), d = (dia + n) % 7, dt = somaDias(data, n), S = saipos[id], H = HORARIOS[id][d];
+    const esp = ESPECIAIS.find(e => dt in e.dias);
+    if((esp && !esp.dias[dt]) || (S && !S[d])) return null;
+    if(esp) return esp.dias[dt];
+    if(!S) return H;
+    return H && Math.abs(min(H[0]) - min(S[d][0])) <= 30 && Math.abs(min(H[1]) - min(S[d][1])) <= 30 ? H : S[d];
   }
   function status(id){
-    const H = HORARIOS[id]; if(!H) return null;
-    const {dia, m} = agoraBR(), hoje = H[dia];
+    if(!HORARIOS[id]) return null;
+    const {dia, m} = agoraBR(), hoje = horarioDia(id, 0);
     if(hoje && m >= min(hoje[0]) && m < min(hoje[1])) return {aberto:true, txt:`Aberto · até ${fmt(hoje[1])}`};
     if(hoje && m < min(hoje[0])) return {aberto:false, txt:`Abre hoje às ${fmt(hoje[0])}`};
-    for(let i=1;i<=7;i++){ const d=(dia+i)%7; if(H[d]) return {aberto:false, txt:`Fechado · abre ${i===1?'amanhã':DIAS[d]} ${fmt(H[d][0])}`}; }
+    for(let i=1;i<=7;i++){ const h = horarioDia(id, i); if(h) return {aberto:false, txt:`${hoje ? 'Fechado' : 'Fechado hoje'}\nAbre ${i===1?'amanhã':DIAS[(dia+i)%7]} ${fmt(h[0])}`}; }
     return {aberto:false, txt:'Fechado'};
+  }
+  const caixaEsp = document.getElementById('especial');
+  function desenhaEspecial(){
+    const {data} = agoraBR(), e = ESPECIAIS.find(x => data >= x.inicio && data <= Object.keys(x.dias).sort().pop());
+    caixaEsp.hidden = !e; if(!e){ caixaEsp.innerHTML = ''; return; }
+    const html = `<h3>${esc(e.titulo)}</h3><div class="esp-dias">${Object.keys(e.dias).filter(d => d >= data).sort().map(d => {
+      const h = e.dias[d], sem = DIAS[new Date(d + 'T12:00:00Z').getUTCDay()], quando = d === data ? 'Hoje' : d === somaDias(data,1) ? 'Amanhã' : sem[0].toUpperCase() + sem.slice(1);
+      return `<div class="esp-dia${h ? ' abre' : ''}"><small>${esc(quando)}, ${d.slice(8)}/${d.slice(5,7)}</small><b>${h ? 'Aberto' : 'Fechado'}</b><span>${h ? fmt(h[0]) + ' às ' + fmt(h[1]) : 'Todas as unidades'}</span></div>`;
+    }).join('')}</div>`;
+    if(caixaEsp.innerHTML !== html) caixaEsp.innerHTML = html;
   }
 
   /* unidades */
@@ -557,6 +623,7 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
   let maisPerto = null, cidadeVisitante = null;
   try{ cidadeVisitante = localStorage.getItem('elternazo-cidade'); }catch(e){}
   function desenha(){
+    desenhaEspecial();
     const topo = maisPerto ? UNIDADES[maisPerto].c : cidadeVisitante;
     const ordem = CIDADES.slice().sort((a,b) => (b[0] === topo) - (a[0] === topo));
     caixa.innerHTML = ordem.map(([c, nome]) => {
@@ -581,6 +648,8 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
   }
   desenha();
   setInterval(desenha, 60000);
+  buscaSaipos();
+  setInterval(() => { if(!document.hidden) buscaSaipos(); }, 300000);
   caixa.addEventListener('click', e => { const a = e.target.closest('[data-u]'); if(!a) return;
     try{ localStorage.setItem('elternazo-cidade', UNIDADES[a.dataset.u].c); }catch(err){} });
 
@@ -589,13 +658,14 @@ h2.peq{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.0
   const sheet = document.getElementById('sheet'), card = sheet.querySelector('.sheet-card'), corpo = document.getElementById('sh-corpo');
   let lojaAberta = null, tFecha = null;
   function horariosHTML(id){
-    const H = HORARIOS[id], {dia} = agoraBR(), ordem = [0,1,2,3,4,5,6], grupos = [];
+    const H = HORARIOS[id], {dia, data} = agoraBR(), real = horarioDia(id, 0), muda = String(real) !== String(H[dia]), ordem = [0,1,2,3,4,5,6], grupos = [];
     ordem.forEach(d => { const v = H[d] ? H[d].join('-') : 'x', g = grupos[grupos.length-1];
       if(g && g.v === v) g.dias.push(d); else grupos.push({v, dias:[d], h:H[d]}); });
     const nome = d => DIAS[d][0].toUpperCase() + DIAS[d].slice(1);
-    return grupos.map(g => {
+    const extra = muda ? `<div class="hoje"><span>Hoje, ${data.slice(8)}/${data.slice(5,7)}</span><span>${real ? fmt(real[0]) + ' às ' + fmt(real[1]) : 'Fechado'}</span></div>` : '';
+    return extra + grupos.map(g => {
       const l = g.dias.length === 1 ? nome(g.dias[0]) : g.dias.length === 2 ? nome(g.dias[0]) + ' e ' + nome(g.dias[1]) : nome(g.dias[0]) + ' a ' + nome(g.dias[g.dias.length-1]);
-      return `<div class="${g.dias.includes(dia)?'hoje':''}"><span>${esc(l)}</span><span>${g.h ? fmt(g.h[0]) + ' às ' + fmt(g.h[1]) : 'Fechado'}</span></div>`;
+      return `<div class="${!muda && g.dias.includes(dia)?'hoje':''}"><span>${esc(l)}</span><span>${g.h ? fmt(g.h[0]) + ' às ' + fmt(g.h[1]) : 'Fechado'}</span></div>`;
     }).join('');
   }
   function abreUnidade(id, el){
