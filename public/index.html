@@ -259,6 +259,13 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
     santalucia: [PADRAO, PADRAO, PADRAO, PADRAO, PADRAO, FDS, FDS],
     buritis:    [PADRAO, PADRAO, PADRAO, PADRAO, PADRAO, FDS, FDS]
   };
+  /* Escala semanal válida a partir de 03/01/2027 (horário de Brasília).
+     Os fechamentos programados prevalecem mesmo se a Saipos ainda não foi ajustada. */
+  const INICIO_5X2 = '2027-01-03';
+  const FOLGAS_5X2 = {centro:1, santalucia:1, bps:2, buritis:2};
+  function horarioPadrao(id, d, dt){
+    return dt >= INICIO_5X2 && FOLGAS_5X2[id] === d ? null : HORARIOS[id][d];
+  }
   /* ================= FERIADOS E DIAS ESPECIAIS =================
      Valem para todas as unidades e mostram o aviso acima delas, de 'inicio' até o último dia da lista.
      Em 'dias': data 'AAAA-MM-DD' com null (fechado) ou ['18:00','24:00'] (aberto nesse horário). */
@@ -323,10 +330,10 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
   }
   /* horário da unidade daqui a n dias (0 = hoje); null = fechado. Diferença de até 30 min entre Saipos e Google fica com o do Google. */
   function horarioDia(id, n){
-    const {dia, data} = agoraBR(), d = (dia + n) % 7, dt = somaDias(data, n), S = saipos[id], H = HORARIOS[id][d];
+    const {dia, data} = agoraBR(), d = (dia + n) % 7, dt = somaDias(data, n), S = saipos[id], H = horarioPadrao(id, d, dt);
     const esp = ESPECIAIS.find(e => dt in e.dias);
-    if((esp && !esp.dias[dt]) || (S && !S[d])) return null;
     if(esp) return esp.dias[dt];
+    if(!H || (S && !S[d])) return null;
     if(!S) return H;
     return H && Math.abs(min(H[0]) - min(S[d][0])) <= 30 && Math.abs(min(H[1]) - min(S[d][1])) <= 30 ? H : S[d];
   }
@@ -388,7 +395,7 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
   const sheet = document.getElementById('sheet'), card = sheet.querySelector('.sheet-card'), corpo = document.getElementById('sh-corpo');
   let lojaAberta = null, tFecha = null;
   function horariosHTML(id){
-    const H = HORARIOS[id], {dia, data} = agoraBR(), real = horarioDia(id, 0), muda = String(real) !== String(H[dia]), ordem = [0,1,2,3,4,5,6], grupos = [];
+    const {dia, data} = agoraBR(), ordem = [0,1,2,3,4,5,6], H = ordem.map(d => horarioPadrao(id, d, data)), real = horarioDia(id, 0), muda = String(real) !== String(H[dia]), grupos = [];
     ordem.forEach(d => { const v = H[d] ? H[d].join('-') : 'x', g = grupos[grupos.length-1];
       if(g && g.v === v) g.dias.push(d); else grupos.push({v, dias:[d], h:H[d]}); });
     const nome = d => DIAS[d][0].toUpperCase() + DIAS[d].slice(1);
