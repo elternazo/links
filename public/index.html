@@ -250,7 +250,7 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sheet" id="sheet" hidden><div class="sheet-fundo" data-fecha></div><div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sh-nome"><div class="sheet-foto"><img id="sh-img" alt=""><button class="sheet-x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sheet-corpo" id="sh-corpo"></div></div></div>
 <script>{
-  /* ================= HORÁRIOS (iguais ao Google) =================
+  /* ================= HORÁRIOS (Google até 03/01; delivery a partir de 04/01) =================
      Dias: 0 = domingo, 1 = segunda ... 6 = sábado. "24:00" = meia-noite. Dia fechado: null. */
   const PADRAO = ['18:00','23:30'], FDS = ['18:00','24:00'];
   const HORARIOS = {
@@ -262,9 +262,12 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
   /* Escala semanal válida a partir de 03/01/2027 (horário de Brasília).
      Os fechamentos programados prevalecem mesmo se a Saipos ainda não foi ajustada. */
   const INICIO_5X2 = '2027-01-03';
+  const INICIO_DELIVERY = '2027-01-04';
+  const DELIVERY_PADRAO = ['17:30','23:45'], DELIVERY_FDS = ['17:30','24:00'];
   const FOLGAS_5X2 = {centro:1, santalucia:1, bps:2, buritis:2};
   function horarioPadrao(id, d, dt){
-    return dt >= INICIO_5X2 && FOLGAS_5X2[id] === d ? null : HORARIOS[id][d];
+    if(dt >= INICIO_5X2 && FOLGAS_5X2[id] === d) return null;
+    return dt >= INICIO_DELIVERY ? (d === 5 || d === 6 ? DELIVERY_FDS : DELIVERY_PADRAO) : HORARIOS[id][d];
   }
   /* ================= FERIADOS E DIAS ESPECIAIS =================
      Valem para todas as unidades e mostram o aviso acima delas, de 'inicio' até o último dia da lista.
@@ -328,13 +331,16 @@ section{padding:clamp(40px,6vw,76px) var(--lado)}
     try{ localStorage.setItem('elternazo-saipos', JSON.stringify({data:agoraBR().data, lojas:saipos})); }catch(e){}
     desenha();
   }
-  /* horário da unidade daqui a n dias (0 = hoje); null = fechado. Diferença de até 30 min entre Saipos e Google fica com o do Google. */
+  /* horário da unidade daqui a n dias (0 = hoje); null = fechado.
+     A partir de 04/01 a programação de pedidos é o padrão e a Saipos, quando disponível,
+     informa a faixa real do cardápio, sem arredondar a diferença de horários. */
   function horarioDia(id, n){
     const {dia, data} = agoraBR(), d = (dia + n) % 7, dt = somaDias(data, n), S = saipos[id], H = horarioPadrao(id, d, dt);
     const esp = ESPECIAIS.find(e => dt in e.dias);
     if(esp) return esp.dias[dt];
     if(!H || (S && !S[d])) return null;
     if(!S) return H;
+    if(dt >= INICIO_DELIVERY) return S[d];
     return H && Math.abs(min(H[0]) - min(S[d][0])) <= 30 && Math.abs(min(H[1]) - min(S[d][1])) <= 30 ? H : S[d];
   }
   function status(id){
